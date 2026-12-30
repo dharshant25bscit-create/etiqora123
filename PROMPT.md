@@ -11,3 +11,6 @@
 
 ## Prompt 4
 > create login, registration, and forgot password screens using firebase authentication. include email and password validation and google sign in if supported.
+
+## Prompt 5
+> design home screen with a welcome message, search bar, featured cultures, popular etiquette guides, recommended articles, and category sections.

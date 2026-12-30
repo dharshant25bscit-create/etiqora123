@@ -34,7 +34,10 @@ void main() {
     await tester.tap(find.text('Continue as guest'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Cultural Guides'), findsOneWidget);
-    expect(find.text('Japan'), findsWidgets);
+    expect(find.text('Welcome, Explorer'), findsOneWidget);
+    expect(find.text('Featured Cultures'), findsOneWidget);
+    expect(find.text('Explore Categories'), findsOneWidget);
+    expect(find.text('Popular Etiquette Guides'), findsOneWidget);
+    expect(find.text('Recommended Articles'), findsOneWidget);
   });
 }

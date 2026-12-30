@@ -1,31 +1,67 @@
 import 'package:flutter/material.dart';
 import '../data/cultures_data.dart';
+import '../data/home_content_data.dart';
 import '../models/country_culture.dart';
 import '../theme/etiqora_theme.dart';
 import 'country_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.userName});
+
+  final String? userName;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String _selectedRegion = 'All';
+  final TextEditingController _searchController = TextEditingController();
+  String _selectedCategory = 'all';
   String _searchQuery = '';
 
+  String get _greetingName {
+    final trimmed = widget.userName?.trim() ?? '';
+    return trimmed.isEmpty ? 'Explorer' : trimmed.split(' ').first;
+  }
+
   List<CountryCulture> get _filteredCultures {
+    final q = _searchQuery.trim().toLowerCase();
+    if (q.isEmpty) return sampleCultures;
     return sampleCultures.where((culture) {
-      final matchesRegion =
-          _selectedRegion == 'All' || culture.region == _selectedRegion;
-      final q = _searchQuery.trim().toLowerCase();
-      final matchesQuery = q.isEmpty ||
-          culture.name.toLowerCase().contains(q) ||
+      return culture.name.toLowerCase().contains(q) ||
           culture.region.toLowerCase().contains(q) ||
           culture.tagline.toLowerCase().contains(q);
-      return matchesRegion && matchesQuery;
     }).toList();
+  }
+
+  List<PopularGuideItem> get _filteredGuides {
+    final q = _searchQuery.trim().toLowerCase();
+    return popularGuides.where((guide) {
+      final matchesCategory =
+          _selectedCategory == 'all' || guide.categoryId == _selectedCategory;
+      final matchesQuery = q.isEmpty ||
+          guide.title.toLowerCase().contains(q) ||
+          guide.countryName.toLowerCase().contains(q) ||
+          guide.summary.toLowerCase().contains(q);
+      return matchesCategory && matchesQuery;
+    }).toList();
+  }
+
+  List<RecommendedArticle> get _filteredArticles {
+    final q = _searchQuery.trim().toLowerCase();
+    if (q.isEmpty) return recommendedArticles;
+    return recommendedArticles.where((article) {
+      return article.title.toLowerCase().contains(q) ||
+          article.category.toLowerCase().contains(q) ||
+          article.excerpt.toLowerCase().contains(q);
+    }).toList();
+  }
+
+  CountryCulture _findCulture(String id) {
+    return sampleCultures.firstWhere(
+      (c) => c.id == id,
+      orElse: () => sampleCultures.first,
+    );
   }
 
   void _openCulture(CountryCulture culture) {
@@ -36,10 +72,89 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  void _openArticle(RecommendedArticle article) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: EtiqoraColors.ivory,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (context) {
+        return DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.72,
+          minChildSize: 0.45,
+          maxChildSize: 0.92,
+          builder: (context, scrollController) {
+            return SingleChildScrollView(
+              controller: scrollController,
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: EtiqoraColors.hairline,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: article.accentColor.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      '${article.category} · ${article.readTime}',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.1,
+                        color: article.accentColor,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    article.title,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    article.body,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          height: 1.65,
+                        ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final cultures = _filteredCultures;
-    final spotlight = sampleCultures.first;
+    final guides = _filteredGuides;
+    final articles = _filteredArticles;
 
     return Scaffold(
       appBar: AppBar(
@@ -57,14 +172,15 @@ class _HomeScreenState extends State<HomeScreen> {
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
-            child: Center(
+            child: CircleAvatar(
+              radius: 18,
+              backgroundColor: EtiqoraColors.midnightInk,
               child: Text(
-                'CULTURAL ATLAS',
-                style: TextStyle(
-                  fontSize: 11,
+                _greetingName[0].toUpperCase(),
+                style: const TextStyle(
+                  color: Color(0xFFF3C892),
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
-                  color: EtiqoraColors.mutedSlate.withValues(alpha: 0.9),
+                  fontSize: 14,
                 ),
               ),
             ),
@@ -73,109 +189,173 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: CustomScrollView(
         slivers: [
+          // Welcome message & Search bar
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
             sliver: SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Explore the world\nwith grace & respect',
+                    'Welcome, $_greetingName',
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   Text(
-                    'Discover cultural etiquette, living traditions, daily customs, and heritage across countries.',
+                    'Discover cultural etiquette, timeless traditions, and heritage across the world.',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 18),
                   TextField(
+                    controller: _searchController,
                     onChanged: (value) => setState(() => _searchQuery = value),
-                    decoration: const InputDecoration(
-                      hintText: 'Search country, region, or tradition...',
-                      prefixIcon: Icon(
+                    decoration: InputDecoration(
+                      hintText: 'Search cultures, guides, or articles...',
+                      prefixIcon: const Icon(
                         Icons.search_rounded,
                         color: EtiqoraColors.mutedSlate,
                       ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    height: 38,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: cultureRegions.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 8),
-                      itemBuilder: (context, index) {
-                        final region = cultureRegions[index];
-                        final selected = region == _selectedRegion;
-                        return ChoiceChip(
-                          label: Text(region),
-                          selected: selected,
-                          showCheckmark: false,
-                          onSelected: (_) {
-                            setState(() => _selectedRegion = region);
-                          },
-                        );
-                      },
+                      suffixIcon: _searchQuery.isEmpty
+                          ? null
+                          : IconButton(
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() => _searchQuery = '');
+                              },
+                              icon: const Icon(Icons.close_rounded, size: 18),
+                            ),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          if (_searchQuery.trim().isEmpty && _selectedRegion == 'All')
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-              sliver: SliverToBoxAdapter(
-                child: _SpotlightCard(
-                  culture: spotlight,
-                  onTap: () => _openCulture(spotlight),
-                ),
-              ),
-            ),
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            sliver: SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Cultural Guides',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    Text(
-                      '${cultures.length} countries',
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
-              ),
+
+          // Featured Cultures carousel
+          SliverToBoxAdapter(
+            child: _SectionHeader(
+              title: 'Featured Cultures',
+              subtitle: '${cultures.length} countries',
             ),
           ),
           if (cultures.isEmpty)
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(
-                child: Text(
-                  'No matching cultures found. Try another search.',
-                  style: Theme.of(context).textTheme.bodyMedium,
+            const SliverPadding(
+              padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
+              sliver: SliverToBoxAdapter(
+                child: _EmptyStateCard(
+                  message: 'No cultures matched your search.',
+                ),
+              ),
+            )
+          else
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: 188,
+                child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                  scrollDirection: Axis.horizontal,
+                  itemCount: cultures.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 14),
+                  itemBuilder: (context, index) {
+                    final culture = cultures[index];
+                    return _FeaturedCultureCard(
+                      culture: culture,
+                      onTap: () => _openCulture(culture),
+                    );
+                  },
+                ),
+              ),
+            ),
+
+          // Category Sections
+          const SliverToBoxAdapter(
+            child: _SectionHeader(
+              title: 'Explore Categories',
+              subtitle: 'Filter etiquette guides',
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 92,
+              child: ListView.separated(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                scrollDirection: Axis.horizontal,
+                itemCount: homeCategories.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 10),
+                itemBuilder: (context, index) {
+                  final category = homeCategories[index];
+                  final selected = category.id == _selectedCategory;
+                  return _CategoryTile(
+                    category: category,
+                    selected: selected,
+                    onTap: () {
+                      setState(() => _selectedCategory = category.id);
+                    },
+                  );
+                },
+              ),
+            ),
+          ),
+
+          // Popular Etiquette Guides
+          SliverToBoxAdapter(
+            child: _SectionHeader(
+              title: 'Popular Etiquette Guides',
+              subtitle: '${guides.length} guides',
+            ),
+          ),
+          if (guides.isEmpty)
+            const SliverPadding(
+              padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
+              sliver: SliverToBoxAdapter(
+                child: _EmptyStateCard(
+                  message: 'No etiquette guides found for this filter.',
                 ),
               ),
             )
           else
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
               sliver: SliverList.separated(
-                itemCount: cultures.length,
+                itemCount: guides.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 12),
+                itemBuilder: (context, index) {
+                  final guide = guides[index];
+                  return _PopularGuideCard(
+                    guide: guide,
+                    onTap: () => _openCulture(_findCulture(guide.countryId)),
+                  );
+                },
+              ),
+            ),
+
+          // Recommended Articles
+          SliverToBoxAdapter(
+            child: _SectionHeader(
+              title: 'Recommended Articles',
+              subtitle: 'Editorial reads',
+            ),
+          ),
+          if (articles.isEmpty)
+            const SliverPadding(
+              padding: EdgeInsets.fromLTRB(20, 0, 20, 32),
+              sliver: SliverToBoxAdapter(
+                child: _EmptyStateCard(
+                  message: 'No articles matched your search.',
+                ),
+              ),
+            )
+          else
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 36),
+              sliver: SliverList.separated(
+                itemCount: articles.length,
                 separatorBuilder: (_, __) => const SizedBox(height: 14),
                 itemBuilder: (context, index) {
-                  final culture = cultures[index];
-                  return _CultureCard(
-                    culture: culture,
-                    onTap: () => _openCulture(culture),
+                  final article = articles[index];
+                  return _ArticleCard(
+                    article: article,
+                    onTap: () => _openArticle(article),
                   );
                 },
               ),
@@ -186,8 +366,32 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-class _SpotlightCard extends StatelessWidget {
-  const _SpotlightCard({required this.culture, required this.onTap});
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.title, required this.subtitle});
+
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(title, style: Theme.of(context).textTheme.titleLarge),
+          Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
+        ],
+      ),
+    );
+  }
+}
+
+class _FeaturedCultureCard extends StatelessWidget {
+  const _FeaturedCultureCard({
+    required this.culture,
+    required this.onTap,
+  });
 
   final CountryCulture culture;
   final VoidCallback onTap;
@@ -196,17 +400,18 @@ class _SpotlightCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(22),
       child: Container(
-        padding: const EdgeInsets.all(22),
+        width: 248,
+        padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
-          gradient: const LinearGradient(
+          borderRadius: BorderRadius.circular(22),
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
               EtiqoraColors.midnightInk,
-              Color(0xFF2D3E52),
+              Color.lerp(EtiqoraColors.midnightInk, culture.accentColor, 0.32)!,
             ],
           ),
         ),
@@ -216,14 +421,17 @@ class _SpotlightCard extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
-                    color: EtiqoraColors.heritageGold.withValues(alpha: 0.24),
+                    color: Colors.white.withValues(alpha: 0.16),
                     borderRadius: BorderRadius.circular(999),
                   ),
-                  child: const Text(
-                    'FEATURED SPOTLIGHT',
-                    style: TextStyle(
+                  child: Text(
+                    culture.region.toUpperCase(),
+                    style: const TextStyle(
                       color: Color(0xFFF3C892),
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -232,48 +440,29 @@ class _SpotlightCard extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                Text(
-                  culture.flag,
-                  style: const TextStyle(fontSize: 28),
-                ),
+                Text(culture.flag, style: const TextStyle(fontSize: 26)),
               ],
             ),
-            const SizedBox(height: 16),
+            const Spacer(),
             Text(
               culture.name,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 26,
+                fontSize: 22,
                 fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
+                letterSpacing: -0.4,
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 4),
             Text(
               culture.tagline,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.85),
-                fontSize: 15,
+                color: Colors.white.withValues(alpha: 0.82),
+                fontSize: 13,
+                height: 1.35,
               ),
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Text(
-                  culture.greeting,
-                  style: const TextStyle(
-                    color: Color(0xFFF3C892),
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const Spacer(),
-                const Icon(
-                  Icons.arrow_forward_rounded,
-                  color: Colors.white,
-                  size: 18,
-                ),
-              ],
             ),
           ],
         ),
@@ -282,10 +471,62 @@ class _SpotlightCard extends StatelessWidget {
   }
 }
 
-class _CultureCard extends StatelessWidget {
-  const _CultureCard({required this.culture, required this.onTap});
+class _CategoryTile extends StatelessWidget {
+  const _CategoryTile({
+    required this.category,
+    required this.selected,
+    required this.onTap,
+  });
 
-  final CountryCulture culture;
+  final CultureCategoryItem category;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final bgColor = selected ? category.color : EtiqoraColors.surface;
+    final fgColor = selected ? Colors.white : category.color;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(18),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        width: 82,
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: selected ? category.color : EtiqoraColors.hairline,
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(category.icon, size: 22, color: fgColor),
+            const SizedBox(height: 6),
+            Text(
+              category.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: selected ? Colors.white : EtiqoraColors.midnightInk,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PopularGuideCard extends StatelessWidget {
+  const _PopularGuideCard({required this.guide, required this.onTap});
+
+  final PopularGuideItem guide;
   final VoidCallback onTap;
 
   @override
@@ -297,19 +538,17 @@ class _CultureCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 56,
-                height: 56,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
-                  color: culture.accentColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(16),
+                  color: EtiqoraColors.warmSand,
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 alignment: Alignment.center,
-                child: Text(
-                  culture.flag,
-                  style: const TextStyle(fontSize: 28),
-                ),
+                child: Text(guide.flag, style: const TextStyle(fontSize: 24)),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -319,39 +558,37 @@ class _CultureCard extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          culture.name,
-                          style: Theme.of(context).textTheme.titleMedium,
+                          guide.countryName,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: EtiqoraColors.heritageGold,
+                          ),
                         ),
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: EtiqoraColors.warmSand,
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Text(
-                            culture.region,
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: EtiqoraColors.midnightInk,
-                            ),
+                        const SizedBox(width: 6),
+                        Text(
+                          '· ${guide.readTime}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: EtiqoraColors.mutedSlate,
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      culture.tagline,
+                      guide.title,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      guide.summary,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               const Icon(
                 Icons.chevron_right_rounded,
                 color: EtiqoraColors.mutedSlate,
@@ -359,6 +596,90 @@ class _CultureCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ArticleCard extends StatelessWidget {
+  const _ArticleCard({required this.article, required this.onTap});
+
+  final RecommendedArticle article;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: article.accentColor.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(article.icon, color: article.accentColor, size: 24),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${article.category} · ${article.readTime}',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.0,
+                        color: article.accentColor,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      article.title,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      article.excerpt,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyStateCard extends StatelessWidget {
+  const _EmptyStateCard({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: EtiqoraColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: EtiqoraColors.hairline),
+      ),
+      child: Text(
+        message,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.bodyMedium,
       ),
     );
   }
