@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [feb8b5e] - 2026-12-30 11:43:41 IST
+
+- **Progression**: `a4af442` --> `b80ef56` --> `feb8b5e`
+- **Old Commit Hash**: `b80ef56`
+- **New Commit Hash**: `feb8b5e`
+- **Timestamp (IST)**: `2026-12-30 11:43:41 IST`
+- **Commit Message**: `feat: redesign home screen with featured cultures, guides, and articles for prompt 5`
+
+### Progression Summary
+Redesigned `HomeScreen` with a personalized welcome header, clearable search bar, horizontal Featured Cultures carousel, and interactive Explore Categories tiles.
+Added `home_content_data.dart` with curated Popular Etiquette Guides and Recommended Articles featuring an in-app modal reading sheet.
+Updated `test/widget_test.dart` for the new home sections and recorded Prompt 5 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [a4af442] - 2026-12-30 11:06:21 IST
 
 - **Progression**: `9c0f025` --> `58694e2` --> `a4af442`
