@@ -35,3 +35,6 @@
 
 ## Prompt 12
 > create a do's and don'ts section for each country. show a correct cultural etiquette fact every day on the home screen.
+
+## Prompt 13
+> add a daily cultural tip feature that displays one useful cultural etiquette fact every day on the home screen.

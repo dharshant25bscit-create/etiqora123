@@ -8,6 +8,7 @@ import '../widgets/cultural_visuals.dart';
 import 'categories_screen.dart';
 import 'country_detail_screen.dart';
 import 'country_selection_screen.dart';
+import 'daily_tip_screen.dart';
 import 'dos_donts_screen.dart';
 import 'etiquette_guide_screen.dart';
 import 'search_screen.dart';
@@ -68,6 +69,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return sampleCultures.firstWhere(
       (c) => c.id == id,
       orElse: () => sampleCultures.first,
+    );
+  }
+
+  void _openDailyTip(DailyEtiquetteFact tip) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => DailyTipScreen(initialTip: tip),
+      ),
     );
   }
 
@@ -305,12 +314,13 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Daily Cultural Etiquette Fact
+          // Daily Cultural Etiquette Fact / Tip
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
             sliver: SliverToBoxAdapter(
               child: _DailyEtiquetteFactCard(
                 fact: dailyFact,
+                onTapCard: () => _openDailyTip(dailyFact),
                 onTapCountry: () => _openCulture(_findCulture(dailyFact.countryId)),
                 onTapDosDonts: _openDosDonts,
               ),
@@ -826,121 +836,127 @@ class _EmptyStateCard extends StatelessWidget {
 class _DailyEtiquetteFactCard extends StatelessWidget {
   const _DailyEtiquetteFactCard({
     required this.fact,
+    required this.onTapCard,
     required this.onTapCountry,
     required this.onTapDosDonts,
   });
 
   final DailyEtiquetteFact fact;
+  final VoidCallback onTapCard;
   final VoidCallback onTapCountry;
   final VoidCallback onTapDosDonts;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF1E2A3A),
-            Color(0xFF2E4057),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 9,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: EtiqoraColors.heritageGold.withValues(alpha: 0.25),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: const Text(
-                  'DAILY ETIQUETTE FACT',
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.0,
-                    color: Color(0xFFF3C892),
-                  ),
-                ),
-              ),
-              const Spacer(),
-              Text(
-                '${fact.flag} ${fact.countryName}',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white.withValues(alpha: 0.9),
-                ),
-              ),
+    return InkWell(
+      onTap: onTapCard,
+      borderRadius: BorderRadius.circular(22),
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFF1E2A3A),
+              Color(0xFF2E4057),
             ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            fact.topic,
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            fact.fact,
-            style: TextStyle(
-              fontSize: 13.5,
-              color: Colors.white.withValues(alpha: 0.86),
-              height: 1.45,
-            ),
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              TextButton.icon(
-                onPressed: onTapDosDonts,
-                style: TextButton.styleFrom(
-                  backgroundColor: Colors.white.withValues(alpha: 0.14),
-                  foregroundColor: Colors.white,
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
+                    horizontal: 9,
+                    vertical: 4,
                   ),
-                  shape: RoundedRectangleBorder(
+                  decoration: BoxDecoration(
+                    color: EtiqoraColors.heritageGold.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(999),
                   ),
-                ),
-                icon: const Icon(Icons.rule_rounded, size: 16),
-                label: const Text(
-                  "Do's & Don'ts",
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                ),
-              ),
-              const Spacer(),
-              TextButton(
-                onPressed: onTapCountry,
-                style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFFF3C892),
-                ),
-                child: Text(
-                  'Explore ${fact.countryName} →',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
+                  child: Text(
+                    'DAILY TIP · ${formatTipDate().toUpperCase()}',
+                    style: const TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.0,
+                      color: Color(0xFFF3C892),
+                    ),
                   ),
                 ),
+                const Spacer(),
+                Text(
+                  '${fact.flag} ${fact.countryName}',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white.withValues(alpha: 0.9),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              fact.topic,
+              style: const TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
               ),
-            ],
-          ),
-        ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              fact.fact,
+              style: TextStyle(
+                fontSize: 13.5,
+                color: Colors.white.withValues(alpha: 0.86),
+                height: 1.45,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                TextButton.icon(
+                  onPressed: onTapDosDonts,
+                  style: TextButton.styleFrom(
+                    backgroundColor: Colors.white.withValues(alpha: 0.14),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                  icon: const Icon(Icons.rule_rounded, size: 16),
+                  label: const Text(
+                    "Do's & Don'ts",
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                  ),
+                ),
+                const Spacer(),
+                TextButton(
+                  onPressed: onTapCountry,
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xFFF3C892),
+                  ),
+                  child: Text(
+                    'Explore ${fact.countryName} →',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
