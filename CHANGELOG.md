@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [1833319] - 2026-12-30 11:55:19 IST
+
+- **Progression**: `8b5d353` --> `e6cb0ed` --> `1833319`
+- **Old Commit Hash**: `e6cb0ed`
+- **New Commit Hash**: `1833319`
+- **Timestamp (IST)**: `2026-12-30 11:55:19 IST`
+- **Commit Message**: `feat: enrich country detail page with rules, examples, and facts for prompt 8`
+
+### Progression Summary
+Extended `CountryCulture` with `culturalExamples` and `interestingFacts` fields.
+Added situational cultural examples and authentic interesting facts across all 9 countries in `cultures_data.dart`.
+Updated `CountryDetailScreen` to display Important Rules, Cultural Examples, and numbered Interesting Facts alongside traditions, customs, and heritage, and recorded Prompt 8 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [8b5d353] - 2026-12-30 11:51:57 IST
 
 - **Progression**: `7d90e6a` --> `db926ca` --> `8b5d353`
