@@ -25,6 +25,59 @@ class FirestoreService {
   final FirebaseFirestore? _firestoreOverride;
 
   static bool get isAvailable => Firebase.apps.isNotEmpty;
+  static const Duration _networkTimeout = Duration(seconds: 8);
+  static const Duration _cacheTtl = Duration(minutes: 10);
+
+  static final Map<String, List<Map<String, dynamic>>> _catalogCache = {};
+  static final Map<String, DateTime> _cacheTimestamps = {};
+
+  static void clearCache() {
+    _catalogCache.clear();
+    _cacheTimestamps.clear();
+  }
+
+  static void configureOfflinePersistence() {
+    if (!isAvailable) return;
+    try {
+      FirebaseFirestore.instance.settings = const Settings(
+        persistenceEnabled: true,
+        cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
+      );
+    } catch (_) {
+      // Ignore if Firestore settings were already locked for this session.
+    }
+  }
+
+  List<Map<String, dynamic>>? _readCache(String key) {
+    final cached = _catalogCache[key];
+    final timestamp = _cacheTimestamps[key];
+    if (cached == null || timestamp == null) return null;
+    if (DateTime.now().difference(timestamp) > _cacheTtl) return null;
+    return cached;
+  }
+
+  void _writeCache(String key, List<Map<String, dynamic>> data) {
+    _catalogCache[key] = data;
+    _cacheTimestamps[key] = DateTime.now();
+  }
+
+  Future<List<Map<String, dynamic>>> _fetchCollectionCached(
+    String collection,
+  ) async {
+    final cached = _readCache(collection);
+    if (cached != null) return cached;
+
+    final db = _db;
+    if (db == null) return [];
+    try {
+      final snap = await db.collection(collection).get().timeout(_networkTimeout);
+      final data = snap.docs.map((doc) => doc.data()).toList();
+      if (data.isNotEmpty) _writeCache(collection, data);
+      return data;
+    } catch (_) {
+      return _catalogCache[collection] ?? [];
+    }
+  }
 
   FirebaseFirestore? get _db {
     if (_firestoreOverride != null) return _firestoreOverride;
@@ -170,38 +223,20 @@ class FirestoreService {
   }
 
   // ---------------------------------------------------------------------------
-  // Fetch catalog collections
+  // Fetch catalog collections (cached with safe network timeout)
   // ---------------------------------------------------------------------------
 
-  Future<List<Map<String, dynamic>>> fetchCountries() async {
-    final db = _db;
-    if (db == null) return [];
-    final snap = await db.collection(FirestoreCollections.countries).get();
-    return snap.docs.map((doc) => doc.data()).toList();
-  }
+  Future<List<Map<String, dynamic>>> fetchCountries() =>
+      _fetchCollectionCached(FirestoreCollections.countries);
 
-  Future<List<Map<String, dynamic>>> fetchCategories() async {
-    final db = _db;
-    if (db == null) return [];
-    final snap =
-        await db.collection(FirestoreCollections.culturalCategories).get();
-    return snap.docs.map((doc) => doc.data()).toList();
-  }
+  Future<List<Map<String, dynamic>>> fetchCategories() =>
+      _fetchCollectionCached(FirestoreCollections.culturalCategories);
 
-  Future<List<Map<String, dynamic>>> fetchEtiquetteGuides() async {
-    final db = _db;
-    if (db == null) return [];
-    final snap =
-        await db.collection(FirestoreCollections.etiquetteGuides).get();
-    return snap.docs.map((doc) => doc.data()).toList();
-  }
+  Future<List<Map<String, dynamic>>> fetchEtiquetteGuides() =>
+      _fetchCollectionCached(FirestoreCollections.etiquetteGuides);
 
-  Future<List<Map<String, dynamic>>> fetchQuizQuestions() async {
-    final db = _db;
-    if (db == null) return [];
-    final snap = await db.collection(FirestoreCollections.quizQuestions).get();
-    return snap.docs.map((doc) => doc.data()).toList();
-  }
+  Future<List<Map<String, dynamic>>> fetchQuizQuestions() =>
+      _fetchCollectionCached(FirestoreCollections.quizQuestions);
 
   // ---------------------------------------------------------------------------
   // User favorites sync

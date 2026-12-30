@@ -65,3 +65,6 @@
 
 ## Prompt 22
 > improve the complete etiqora application design using premium cultural colors, elegant typography, rounded cards, attractive icons, smooth animations, and responsive layout.
+
+## Prompt 24
+> optimize the etiqora flutter application for android phones. improve performance, loading speed, database operation, screen responsiveness, and error handling.
