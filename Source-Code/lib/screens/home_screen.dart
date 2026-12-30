@@ -11,6 +11,7 @@ import 'country_selection_screen.dart';
 import 'daily_tip_screen.dart';
 import 'dos_donts_screen.dart';
 import 'etiquette_guide_screen.dart';
+import 'learning_checklist_screen.dart';
 import 'quiz_screen.dart';
 import 'search_screen.dart';
 
@@ -70,6 +71,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return sampleCultures.firstWhere(
       (c) => c.id == id,
       orElse: () => sampleCultures.first,
+    );
+  }
+
+  void _openChecklist() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const LearningChecklistScreen(),
+      ),
     );
   }
 
@@ -236,6 +245,14 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Learning Checklist',
+            onPressed: _openChecklist,
+            icon: const Icon(
+              Icons.checklist_rounded,
+              color: EtiqoraColors.midnightInk,
+            ),
+          ),
           IconButton(
             tooltip: 'Cultural Quiz',
             onPressed: _openQuiz,
