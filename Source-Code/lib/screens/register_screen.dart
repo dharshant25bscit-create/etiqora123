@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../theme/etiqora_theme.dart';
 import '../utils/auth_validators.dart';
-import 'home_screen.dart';
+import 'main_shell_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key, this.authService});
@@ -44,7 +44,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   void _navigateToHome([String? userName]) {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute<void>(builder: (_) => HomeScreen(userName: userName)),
+      MaterialPageRoute<void>(
+        builder: (_) => MainShellScreen(userName: userName),
+      ),
       (_) => false,
     );
   }

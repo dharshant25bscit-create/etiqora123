@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../theme/etiqora_theme.dart';
-import 'home_screen.dart';
+import 'main_shell_screen.dart';
 import 'onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -86,7 +86,7 @@ class _SplashScreenState extends State<SplashScreen>
       final name = (user.displayName?.trim().isNotEmpty ?? false)
           ? user.displayName!.trim()
           : user.email?.split('@').first;
-      destination = HomeScreen(userName: name);
+      destination = MainShellScreen(userName: name);
     } else {
       destination = const OnboardingScreen();
     }

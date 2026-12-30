@@ -59,3 +59,6 @@
 
 ## Prompt 20
 > add notifications to remind users to learn daily cultural tips, complete their etiquette checklist, and explore new cultural guides.
+
+## Prompt 21
+> create a bottom navigation bar with home, explore, learn, favourites, and profile sections. make every navigation item functional.

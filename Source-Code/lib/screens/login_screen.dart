@@ -3,7 +3,7 @@ import '../services/auth_service.dart';
 import '../theme/etiqora_theme.dart';
 import '../utils/auth_validators.dart';
 import 'forgot_password_screen.dart';
-import 'home_screen.dart';
+import 'main_shell_screen.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -41,7 +41,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _navigateToHome([String? userName]) {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute<void>(builder: (_) => HomeScreen(userName: userName)),
+      MaterialPageRoute<void>(
+        builder: (_) => MainShellScreen(userName: userName),
+      ),
       (_) => false,
     );
   }

@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import '../screens/home_screen.dart';
 import '../screens/login_screen.dart';
+import '../screens/main_shell_screen.dart';
 import '../services/auth_service.dart';
 import '../theme/etiqora_theme.dart';
 
@@ -34,7 +34,7 @@ class AuthSessionGate extends StatelessWidget {
           final name = (user.displayName?.trim().isNotEmpty ?? false)
               ? user.displayName!.trim()
               : user.email?.split('@').first;
-          return HomeScreen(userName: name);
+          return MainShellScreen(userName: name);
         }
 
         return LoginScreen(authService: service);
