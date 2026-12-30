@@ -4,6 +4,7 @@ import '../data/home_content_data.dart';
 import '../models/country_culture.dart';
 import '../theme/etiqora_theme.dart';
 import 'country_detail_screen.dart';
+import 'country_selection_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.userName});
@@ -61,6 +62,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return sampleCultures.firstWhere(
       (c) => c.id == id,
       orElse: () => sampleCultures.first,
+    );
+  }
+
+  void _openCountrySelection() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const CountrySelectionScreen(),
+      ),
     );
   }
 
@@ -170,6 +179,14 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Explore Countries',
+            onPressed: _openCountrySelection,
+            icon: const Icon(
+              Icons.travel_explore_rounded,
+              color: EtiqoraColors.midnightInk,
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: CircleAvatar(
@@ -235,7 +252,8 @@ class _HomeScreenState extends State<HomeScreen> {
           SliverToBoxAdapter(
             child: _SectionHeader(
               title: 'Featured Cultures',
-              subtitle: '${cultures.length} countries',
+              subtitle: 'See all',
+              onActionTap: _openCountrySelection,
             ),
           ),
           if (cultures.isEmpty)
@@ -367,10 +385,15 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.title, required this.subtitle});
+  const _SectionHeader({
+    required this.title,
+    required this.subtitle,
+    this.onActionTap,
+  });
 
   final String title;
   final String subtitle;
+  final VoidCallback? onActionTap;
 
   @override
   Widget build(BuildContext context) {
@@ -380,7 +403,25 @@ class _SectionHeader extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(title, style: Theme.of(context).textTheme.titleLarge),
-          Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
+          if (onActionTap != null)
+            TextButton(
+              onPressed: onActionTap,
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: Text(
+                subtitle,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: EtiqoraColors.heritageGold,
+                ),
+              ),
+            )
+          else
+            Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
         ],
       ),
     );

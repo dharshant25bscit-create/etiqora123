@@ -460,4 +460,205 @@ const List<CountryCulture> sampleCultures = [
       'Avoid cutting cheese wedges carelessly—follow the shape of the piece.',
     ],
   ),
+  CountryCulture(
+    id: 'china',
+    name: 'China',
+    region: 'Asia',
+    capital: 'Beijing',
+    flag: '🇨🇳',
+    tagline: 'Harmony, ancestral respect, and culinary unity',
+    overview:
+        'Rooted in millennia of Confucian, Daoist, and Buddhist thought, Chinese culture places deep value on family harmony, respect for elders, thoughtful hospitality, and sharing abundant meals around a round table.',
+    accentColor: Color(0xFF9E2A2B),
+    greeting: 'Nǐ hǎo (你好)',
+    greetingMeaning: 'A polite greeting; address elders or leaders formally with their title.',
+    etiquette: [
+      EtiquetteNote(
+        title: 'Respecting Elders',
+        description:
+            'Greet the oldest or most senior person first, and wait for elders to begin eating before picking up your chopsticks.',
+        icon: Icons.elderly_outlined,
+      ),
+      EtiquetteNote(
+        title: 'Receiving with Both Hands',
+        description:
+            'Use both hands when offering or accepting business cards, gifts, and teacups as a gesture of sincerity.',
+        icon: Icons.pan_tool_alt_outlined,
+      ),
+    ],
+    traditions: [
+      EtiquetteNote(
+        title: 'Lunar New Year',
+        description:
+            'Families reunite for festive dinners, lantern displays, and red envelopes symbolizing blessings and renewal.',
+        icon: Icons.celebration_outlined,
+      ),
+      EtiquetteNote(
+        title: 'Tea Culture',
+        description:
+            'Refill others’ teacups before your own; tapping two fingers gently on the table silently expresses thanks.',
+        icon: Icons.emoji_food_beverage_outlined,
+      ),
+    ],
+    customs: [
+      EtiquetteNote(
+        title: 'Round Table Sharing',
+        description:
+            'Dishes are shared from the center Lazy Susan; try a little of what hosts recommend to honor their generosity.',
+        icon: Icons.restaurant_outlined,
+      ),
+    ],
+    heritage: [
+      EtiquetteNote(
+        title: 'Calligraphy & Classical Gardens',
+        description:
+            'Ink brushwork, porcelain, and Suzhou gardens celebrate balance between nature, poetry, and human craft.',
+        icon: Icons.brush_outlined,
+      ),
+    ],
+    dos: [
+      'Offer and receive gifts and cards with both hands.',
+      'Address elders and hosts with polite titles first.',
+      'Wait for the host or eldest guest to start the meal.',
+    ],
+    donts: [
+      'Never stick chopsticks upright into a bowl of rice.',
+      'Avoid gifting clocks or sharp objects, which carry unlucky symbolism.',
+      'Do not point directly at people with chopsticks or fingers.',
+    ],
+  ),
+  CountryCulture(
+    id: 'usa',
+    name: 'USA',
+    region: 'Americas',
+    capital: 'Washington, D.C.',
+    flag: '🇺🇸',
+    tagline: 'Friendly openness, diversity, and direct courtesy',
+    overview:
+        'American culture blends regional identities and global communities. Warm casual greetings, punctuality, respect for personal space, and clear, friendly communication shape everyday interactions.',
+    accentColor: Color(0xFF2E4057),
+    greeting: 'Hello / Nice to meet you',
+    greetingMeaning: 'A smile, steady eye contact, and a firm handshake are standard.',
+    etiquette: [
+      EtiquetteNote(
+        title: 'Personal Space',
+        description:
+            'People typically appreciate about an arm’s length of personal space during casual conversation.',
+        icon: Icons.social_distance_outlined,
+      ),
+      EtiquetteNote(
+        title: 'Punctuality & Clarity',
+        description:
+            'Arriving on time for meetings and social plans is valued; polite directness is appreciated over ambiguity.',
+        icon: Icons.schedule_outlined,
+      ),
+    ],
+    traditions: [
+      EtiquetteNote(
+        title: 'Thanksgiving Gatherings',
+        description:
+            'A cherished autumn holiday centered on gratitude, family storytelling, and shared regional dishes.',
+        icon: Icons.volunteer_activism_outlined,
+      ),
+    ],
+    customs: [
+      EtiquetteNote(
+        title: 'Tipping Etiquette',
+        description:
+            'Leaving a 15–20% tip for attentive table service at sit-down restaurants is a widely practiced custom.',
+        icon: Icons.receipt_long_outlined,
+      ),
+      EtiquetteNote(
+        title: 'Small Talk',
+        description:
+            'Friendly light conversation with neighbors, baristas, or seatmates is a natural way to show warmth.',
+        icon: Icons.chat_bubble_outline_rounded,
+      ),
+    ],
+    heritage: [
+      EtiquetteNote(
+        title: 'Music & National Parks',
+        description:
+            'From jazz and blues to vast protected national parks, cultural heritage honors creativity and nature.',
+        icon: Icons.landscape_outlined,
+      ),
+    ],
+    dos: [
+      'Hold doors open for people walking right behind you.',
+      'Use "please," "thank you," and "excuse me" generously.',
+      'Respect queues and arrive on time to appointments.',
+    ],
+    donts: [
+      'Avoid skipping lines or crowding someone’s personal space.',
+      'Do not forget to tip in full-service restaurants and rideshares.',
+      'Avoid asking intrusive questions about income or age right away.',
+    ],
+  ),
+  CountryCulture(
+    id: 'korea',
+    name: 'South Korea',
+    region: 'Asia',
+    capital: 'Seoul',
+    flag: '🇰🇷',
+    tagline: 'Deep respect, warmth (jeong), and vibrant tradition',
+    overview:
+        'Korean culture balances dynamic innovation with deep respect for hierarchy, elders, and community warmth known as "jeong." Thoughtful gestures during greetings and shared meals express heartfelt care.',
+    accentColor: Color(0xFF3A506B),
+    greeting: 'Annyeonghaseyo (안녕하세요)',
+    greetingMeaning: 'A polite hello accompanied by a slight bow of the head and shoulders.',
+    etiquette: [
+      EtiquetteNote(
+        title: 'Two-Handed Gestures',
+        description:
+            'Give and receive objects, gifts, and drinks with both hands—especially when interacting with elders.',
+        icon: Icons.handshake_outlined,
+      ),
+      EtiquetteNote(
+        title: 'Respecting Age & Titles',
+        description:
+            'Using polite speech levels (jondaetmal) and acknowledging elders first reflects core cultural respect.',
+        icon: Icons.record_voice_over_outlined,
+      ),
+    ],
+    traditions: [
+      EtiquetteNote(
+        title: 'Chuseok Harvest Festival',
+        description:
+            'Families return home to honor ancestors, wear hanbok, and share traditional rice cakes (songpyeon).',
+        icon: Icons.celebration_outlined,
+      ),
+    ],
+    customs: [
+      EtiquetteNote(
+        title: 'Shoes Off Indoors',
+        description:
+            'Remove outdoor shoes before stepping onto elevated floors in homes and traditional restaurants.',
+        icon: Icons.door_front_door_outlined,
+      ),
+      EtiquetteNote(
+        title: 'Dining Harmony',
+        description:
+            'Wait for the eldest at the table to lift their spoon first, and keep rice bowls on the table rather than lifting them.',
+        icon: Icons.dining_outlined,
+      ),
+    ],
+    heritage: [
+      EtiquetteNote(
+        title: 'Hanok Villages & Palaces',
+        description:
+            'Courtyard wooden homes, royal palaces, and celadon pottery showcase serene harmony with seasonal landscapes.',
+        icon: Icons.temple_buddhist_outlined,
+      ),
+    ],
+    dos: [
+      'Bow slightly when greeting someone older or meeting for the first time.',
+      'Pour drinks for elders and peers using both hands.',
+      'Say "Jal meokgesseumnida" before beginning a meal.',
+    ],
+    donts: [
+      'Do not leave chopsticks sticking upright in a rice bowl.',
+      'Avoid wearing shoes inside private homes or hanok stays.',
+      'Do not pour your own drink before offering to refill others’.',
+    ],
+  ),
 ];

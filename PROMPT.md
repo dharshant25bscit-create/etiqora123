@@ -14,3 +14,6 @@
 
 ## Prompt 5
 > design home screen with a welcome message, search bar, featured cultures, popular etiquette guides, recommended articles, and category sections.
+
+## Prompt 6
+> create a country selection page where users can explore cultural etiquette from India, Japan, China, USA, France, Korea, and other countries.
