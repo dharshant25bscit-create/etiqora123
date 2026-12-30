@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [9fbdedf] - 2026-12-30 12:40:15 IST
+
+- **Progression**: `b80c81b` --> `e9bff3d` --> `9fbdedf`
+- **Old Commit Hash**: `e9bff3d`
+- **New Commit Hash**: `9fbdedf`
+- **Timestamp (IST)**: `2026-12-30 12:40:15 IST`
+- **Commit Message**: `feat: add favorites feature for countries, guides, and tips for prompt 16`
+
+### Progression Summary
+Added `FavoritesManager` (`ChangeNotifier`) to save, toggle, filter, and remove favorite countries, cultural guides, and etiquette tips.
+Created `FavoritesScreen` with `All`, `Countries`, `Guides`, and `Tips` filter chips, empty state, remove actions, and tap-to-open navigation.
+Wired bookmark toggle buttons into `CountryDetailScreen`, `DailyTipScreen`, and `HomeScreen` (guides and app bar), and recorded Prompt 16 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [b80c81b] - 2026-12-30 12:22:30 IST
 
 - **Progression**: `68d35da` --> `baf0e5a` --> `b80c81b`
