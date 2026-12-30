@@ -29,3 +29,6 @@
 
 ## Prompt 10
 > add relevant cultural images, illustrations, and icons to the app. use attractive visuals for countries, festivals, traditional clothing, food, and cultural activities.
+
+## Prompt 11
+> create an etiquette learning guide with simple explanations of what users should do and what they should avoid in different cultural situations.

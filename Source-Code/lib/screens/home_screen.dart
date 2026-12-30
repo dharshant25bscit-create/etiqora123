@@ -7,6 +7,7 @@ import '../widgets/cultural_visuals.dart';
 import 'categories_screen.dart';
 import 'country_detail_screen.dart';
 import 'country_selection_screen.dart';
+import 'etiquette_guide_screen.dart';
 import 'search_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -65,6 +66,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return sampleCultures.firstWhere(
       (c) => c.id == id,
       orElse: () => sampleCultures.first,
+    );
+  }
+
+  void _openEtiquetteGuide() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const EtiquetteGuideScreen(),
+      ),
     );
   }
 
@@ -357,7 +366,8 @@ class _HomeScreenState extends State<HomeScreen> {
           SliverToBoxAdapter(
             child: _SectionHeader(
               title: 'Popular Etiquette Guides',
-              subtitle: '${guides.length} guides',
+              subtitle: 'Learning guide',
+              onActionTap: _openEtiquetteGuide,
             ),
           ),
           if (guides.isEmpty)
