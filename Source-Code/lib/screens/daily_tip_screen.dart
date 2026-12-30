@@ -4,6 +4,7 @@ import '../data/daily_facts_data.dart';
 import '../services/favorites_manager.dart';
 import '../theme/etiqora_theme.dart';
 import 'country_detail_screen.dart';
+import 'notifications_screen.dart';
 
 class DailyTipScreen extends StatelessWidget {
   const DailyTipScreen({super.key, this.initialTip});
@@ -34,6 +35,20 @@ class DailyTipScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Daily Cultural Tip'),
         actions: [
+          IconButton(
+            tooltip: 'Tip Reminders',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const NotificationsScreen(),
+                ),
+              );
+            },
+            icon: const Icon(
+              Icons.notifications_outlined,
+              color: EtiqoraColors.midnightInk,
+            ),
+          ),
           AnimatedBuilder(
             animation: FavoritesManager.instance,
             builder: (context, _) {

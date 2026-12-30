@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'screens/splash_screen.dart';
 import 'services/firestore_service.dart';
+import 'services/notification_service.dart';
 import 'theme/etiqora_theme.dart';
 
 Future<void> main() async {
@@ -14,6 +15,7 @@ Future<void> main() async {
     // Firebase options can be configured via `flutterfire configure`.
     // The app remains browsable and auth screens show a friendly notice.
   }
+  NotificationService.instance.initialize().catchError((_) {});
   runApp(const EtiqoraApp());
 }
 

@@ -56,3 +56,6 @@
 
 ## Prompt 19
 > integrate firebase authentication properly. make registration, login, logout, password reset, and user session management fully functional.
+
+## Prompt 20
+> add notifications to remind users to learn daily cultural tips, complete their etiquette checklist, and explore new cultural guides.

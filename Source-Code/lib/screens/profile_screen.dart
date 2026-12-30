@@ -10,6 +10,7 @@ import 'country_detail_screen.dart';
 import 'favorites_screen.dart';
 import 'learning_checklist_screen.dart';
 import 'login_screen.dart';
+import 'notifications_screen.dart';
 import 'quiz_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -89,6 +90,22 @@ class ProfileScreen extends StatelessWidget {
       backgroundColor: EtiqoraColors.ivory,
       appBar: AppBar(
         title: const Text('My Profile'),
+        actions: [
+          IconButton(
+            tooltip: 'Reminders & Notifications',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const NotificationsScreen(),
+                ),
+              );
+            },
+            icon: const Icon(
+              Icons.notifications_outlined,
+              color: EtiqoraColors.midnightInk,
+            ),
+          ),
+        ],
       ),
       body: AnimatedBuilder(
         animation: Listenable.merge([favorites, stats]),
@@ -421,6 +438,51 @@ class ProfileScreen extends StatelessWidget {
                             ),
                     ],
                   ),
+                ),
+              ),
+              const SizedBox(height: 14),
+
+              // Reminders & Notifications Card
+              Card(
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 6,
+                  ),
+                  leading: Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: EtiqoraColors.heritageGold.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.notifications_active_outlined,
+                      color: EtiqoraColors.heritageGold,
+                      size: 22,
+                    ),
+                  ),
+                  title: const Text(
+                    'Reminders & Notifications',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: EtiqoraColors.midnightInk,
+                    ),
+                  ),
+                  subtitle: const Text(
+                    'Daily tips, checklist nudges & new guides',
+                  ),
+                  trailing: const Icon(
+                    Icons.chevron_right_rounded,
+                    color: EtiqoraColors.mutedSlate,
+                  ),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const NotificationsScreen(),
+                      ),
+                    );
+                  },
                 ),
               ),
               const SizedBox(height: 22),

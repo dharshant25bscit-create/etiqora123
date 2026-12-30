@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/learning_checklist_data.dart';
 import '../services/learning_stats_manager.dart';
 import '../theme/etiqora_theme.dart';
+import 'notifications_screen.dart';
 
 enum _ChecklistFilter { all, remaining, completed }
 
@@ -69,6 +70,20 @@ class _LearningChecklistScreenState extends State<LearningChecklistScreen> {
       appBar: AppBar(
         title: const Text('Learning Checklist'),
         actions: [
+          IconButton(
+            tooltip: 'Checklist Reminders',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const NotificationsScreen(),
+                ),
+              );
+            },
+            icon: const Icon(
+              Icons.notifications_outlined,
+              color: EtiqoraColors.midnightInk,
+            ),
+          ),
           if (_completedIds.isNotEmpty)
             TextButton(
               onPressed: _resetAll,
