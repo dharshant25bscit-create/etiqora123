@@ -3,6 +3,7 @@ import '../data/cultures_data.dart';
 import '../data/daily_facts_data.dart';
 import '../data/home_content_data.dart';
 import '../models/country_culture.dart';
+import '../services/favorites_manager.dart';
 import '../theme/etiqora_theme.dart';
 import '../widgets/cultural_visuals.dart';
 import 'categories_screen.dart';
@@ -11,6 +12,7 @@ import 'country_selection_screen.dart';
 import 'daily_tip_screen.dart';
 import 'dos_donts_screen.dart';
 import 'etiquette_guide_screen.dart';
+import 'favorites_screen.dart';
 import 'learning_checklist_screen.dart';
 import 'quiz_screen.dart';
 import 'search_screen.dart';
@@ -71,6 +73,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return sampleCultures.firstWhere(
       (c) => c.id == id,
       orElse: () => sampleCultures.first,
+    );
+  }
+
+  void _openFavorites() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const FavoritesScreen(),
+      ),
     );
   }
 
@@ -245,6 +255,14 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Saved Favorites',
+            onPressed: _openFavorites,
+            icon: const Icon(
+              Icons.bookmark_border_rounded,
+              color: EtiqoraColors.midnightInk,
+            ),
+          ),
           IconButton(
             tooltip: 'Learning Checklist',
             onPressed: _openChecklist,
@@ -770,10 +788,37 @@ class _PopularGuideCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 6),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: EtiqoraColors.mutedSlate,
+              const SizedBox(width: 4),
+              AnimatedBuilder(
+                animation: FavoritesManager.instance,
+                builder: (context, _) {
+                  final id = 'guide:${guide.id}';
+                  final saved = FavoritesManager.instance.isSaved(id);
+                  return IconButton(
+                    tooltip: saved ? 'Remove favorite' : 'Save guide',
+                    onPressed: () {
+                      FavoritesManager.instance.toggle(
+                        FavoriteItem(
+                          id: id,
+                          type: FavoriteType.guide,
+                          title: guide.title,
+                          subtitle: '${guide.countryName} · ${guide.summary}',
+                          flag: guide.flag,
+                          countryId: guide.countryId,
+                        ),
+                      );
+                    },
+                    icon: Icon(
+                      saved
+                          ? Icons.bookmark_rounded
+                          : Icons.bookmark_border_rounded,
+                      color: saved
+                          ? EtiqoraColors.heritageGold
+                          : EtiqoraColors.mutedSlate,
+                      size: 21,
+                    ),
+                  );
+                },
               ),
             ],
           ),

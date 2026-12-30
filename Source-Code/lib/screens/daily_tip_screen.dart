@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/cultures_data.dart';
 import '../data/daily_facts_data.dart';
+import '../services/favorites_manager.dart';
 import '../theme/etiqora_theme.dart';
 import 'country_detail_screen.dart';
 
@@ -32,6 +33,49 @@ class DailyTipScreen extends StatelessWidget {
       backgroundColor: EtiqoraColors.ivory,
       appBar: AppBar(
         title: const Text('Daily Cultural Tip'),
+        actions: [
+          AnimatedBuilder(
+            animation: FavoritesManager.instance,
+            builder: (context, _) {
+              final id = 'tip:${todayTip.countryId}:${todayTip.topic}';
+              final saved = FavoritesManager.instance.isSaved(id);
+              return IconButton(
+                tooltip: saved ? 'Remove favorite' : 'Save tip',
+                onPressed: () {
+                  final nowSaved = FavoritesManager.instance.toggle(
+                    FavoriteItem(
+                      id: id,
+                      type: FavoriteType.tip,
+                      title: todayTip.topic,
+                      subtitle: '${todayTip.countryName} · ${todayTip.fact}',
+                      flag: todayTip.flag,
+                      countryId: todayTip.countryId,
+                      tipTopic: todayTip.topic,
+                    ),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        nowSaved
+                            ? 'Tip saved to favorites.'
+                            : 'Tip removed from favorites.',
+                      ),
+                      duration: const Duration(seconds: 2),
+                    ),
+                  );
+                },
+                icon: Icon(
+                  saved
+                      ? Icons.bookmark_rounded
+                      : Icons.bookmark_border_rounded,
+                  color: saved
+                      ? EtiqoraColors.heritageGold
+                      : EtiqoraColors.midnightInk,
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),

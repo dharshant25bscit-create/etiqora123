@@ -44,3 +44,6 @@
 
 ## Prompt 15
 > create an interactive checklist where users can mark cultural etiquette topics as completed. display learning progress and completed activities.
+
+## Prompt 16
+> add a favourite feature that allows users to save interesting countries, cultural guides, and etiquette tips for later reading.

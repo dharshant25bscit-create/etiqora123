@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/country_culture.dart';
+import '../services/favorites_manager.dart';
 import '../theme/etiqora_theme.dart';
 import '../widgets/cultural_visuals.dart';
 
@@ -14,6 +15,48 @@ class CountryDetailScreen extends StatelessWidget {
       backgroundColor: EtiqoraColors.ivory,
       appBar: AppBar(
         title: Text(culture.name),
+        actions: [
+          AnimatedBuilder(
+            animation: FavoritesManager.instance,
+            builder: (context, _) {
+              final id = 'country:${culture.id}';
+              final saved = FavoritesManager.instance.isSaved(id);
+              return IconButton(
+                tooltip: saved ? 'Remove favorite' : 'Save country',
+                onPressed: () {
+                  final nowSaved = FavoritesManager.instance.toggle(
+                    FavoriteItem(
+                      id: id,
+                      type: FavoriteType.country,
+                      title: culture.name,
+                      subtitle: '${culture.region} · ${culture.tagline}',
+                      flag: culture.flag,
+                      countryId: culture.id,
+                    ),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        nowSaved
+                            ? '${culture.name} saved to favorites.'
+                            : '${culture.name} removed from favorites.',
+                      ),
+                      duration: const Duration(seconds: 2),
+                    ),
+                  );
+                },
+                icon: Icon(
+                  saved
+                      ? Icons.bookmark_rounded
+                      : Icons.bookmark_border_rounded,
+                  color: saved
+                      ? EtiqoraColors.heritageGold
+                      : EtiqoraColors.midnightInk,
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
