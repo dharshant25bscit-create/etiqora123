@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [eb8a4c4] - 2026-12-30 14:45:58 IST
+
+- **Progression**: `eafded4` --> `5253d50` --> `eb8a4c4`
+- **Old Commit Hash**: `5253d50`
+- **New Commit Hash**: `eb8a4c4`
+- **Timestamp (IST)**: `2026-12-30 14:45:58 IST`
+- **Commit Message**: `docs: add Android release APK guide and root README for prompt 25`
+
+### Progression Summary
+Verified all 41 Dart source files contain zero `TODO`, `FIXME`, `UnimplementedError`, placeholder, or empty `onPressed`/`onTap` callbacks.
+Added `Source-Code/ANDROID_RELEASE_GUIDE.md` with step-by-step FlutterFire/Firebase setup, security rules deployment, verification commands, and release APK build instructions.
+Updated the root `README.md` summarizing the complete Etiqora feature set and recorded Prompt 25 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [eafded4] - 2026-12-30 14:38:36 IST
 
 - **Progression**: `fe1d9cd` --> `39cecad` --> `eafded4`
