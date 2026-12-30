@@ -32,3 +32,6 @@
 
 ## Prompt 11
 > create an etiquette learning guide with simple explanations of what users should do and what they should avoid in different cultural situations.
+
+## Prompt 12
+> create a do's and don'ts section for each country. show a correct cultural etiquette fact every day on the home screen.
