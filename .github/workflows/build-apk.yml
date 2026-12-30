@@ -98,11 +98,33 @@ jobs:
         run: flutter pub get
 
       - name: Run unit tests
-        run: flutter test test/auth_validators_test.dart test/features_test.dart
+        run: |
+          set -o pipefail
+          flutter test test/auth_validators_test.dart test/features_test.dart 2>&1 | tee ../test-output.log
         continue-on-error: true
 
       - name: Build release APK
-        run: flutter build apk --release --no-tree-shake-icons
+        run: |
+          set -o pipefail
+          flutter build apk --release --no-tree-shake-icons 2>&1 | tee ../build-apk.log
+
+      - name: Show build failure details (if failed)
+        if: failure()
+        run: |
+          echo "=== LAST 120 LINES OF BUILD LOG ==="
+          tail -n 120 ../build-apk.log || true
+          echo "=== TEST LOG ==="
+          tail -n 80 ../test-output.log || true
+
+      - name: Upload failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build-apk.log
+            test-output.log
+          retention-days: 7
 
       - name: Prepare APK artifact
         run: |
