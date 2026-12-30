@@ -71,3 +71,6 @@
 
 ## Prompt 23
 > test all etiqora application features, including login, registration, search, country selection, cultural guides, quizzes, checklist, favourites, firebase database, and navigation. fix all errors and bugs.
+
+## Prompt 25
+> complete the etiqora android application, verify that all features work without placeholder functionality, resolve compilation errors, check firebase configuration, and generate a release apk using flutter build commands. provide complete source code and apk generation instructions.
