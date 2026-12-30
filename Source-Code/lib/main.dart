@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/home_screen.dart';
+import 'screens/splash_screen.dart';
 import 'theme/etiqora_theme.dart';
 
 void main() {
@@ -15,7 +15,7 @@ class EtiqoraApp extends StatelessWidget {
       title: 'Etiqora',
       debugShowCheckedModeBanner: false,
       theme: EtiqoraTheme.light,
-      home: const HomeScreen(),
+      home: const SplashScreen(),
     );
   }
 }
