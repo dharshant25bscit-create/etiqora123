@@ -26,3 +26,6 @@
 
 ## Prompt 9
 > add a working search feature that allows users to search countries, cultural traditions, etiquette rules, festivals, and customs easily.
+
+## Prompt 10
+> add relevant cultural images, illustrations, and icons to the app. use attractive visuals for countries, festivals, traditional clothing, food, and cultural activities.

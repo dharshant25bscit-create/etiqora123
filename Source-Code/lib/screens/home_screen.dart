@@ -3,6 +3,7 @@ import '../data/cultures_data.dart';
 import '../data/home_content_data.dart';
 import '../models/country_culture.dart';
 import '../theme/etiqora_theme.dart';
+import '../widgets/cultural_visuals.dart';
 import 'categories_screen.dart';
 import 'country_detail_screen.dart';
 import 'country_selection_screen.dart';
@@ -383,6 +384,32 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
               ),
             ),
+
+          // Visual Cultural Showcase (festivals, clothing, food, activities)
+          const SliverToBoxAdapter(
+            child: _SectionHeader(
+              title: 'Cultural Moments',
+              subtitle: 'Festivals, attire & food',
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 182,
+              child: ListView.separated(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                scrollDirection: Axis.horizontal,
+                itemCount: culturalShowcaseItems.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 14),
+                itemBuilder: (context, index) {
+                  final item = culturalShowcaseItems[index];
+                  return CulturalVisualCard(
+                    item: item,
+                    onTap: () => _openCulture(_findCulture(item.countryId)),
+                  );
+                },
+              ),
+            ),
+          ),
 
           // Recommended Articles
           SliverToBoxAdapter(
