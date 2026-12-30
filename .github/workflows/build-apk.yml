@@ -40,15 +40,59 @@ jobs:
             flutter create . --platforms=android --org com.etiqora.app --project-name etiqora
           fi
 
-      - name: Ensure Android minSdk 23 & core library desugaring
+      - name: Configure Android minSdk 23, multiDex & core library desugaring
         run: |
-          if [ -f "android/app/build.gradle.kts" ]; then
-            sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle.kts
-            sed -i 's/minSdkVersion = flutter.minSdkVersion/minSdkVersion = 23/g' android/app/build.gradle.kts
-          elif [ -f "android/app/build.gradle" ]; then
-            sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle
-            sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g' android/app/build.gradle
-          fi
+          python3 - <<'PY'
+          from pathlib import Path
+
+          kts = Path("android/app/build.gradle.kts")
+          groovy = Path("android/app/build.gradle")
+
+          if kts.exists():
+              text = kts.read_text()
+              text = text.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
+              text = text.replace("minSdkVersion = flutter.minSdkVersion", "minSdkVersion = 23")
+              if "isCoreLibraryDesugaringEnabled" not in text:
+                  text = text.replace(
+                      "compileOptions {",
+                      "compileOptions {\n        isCoreLibraryDesugaringEnabled = true",
+                      1,
+                  )
+              if "multiDexEnabled" not in text:
+                  text = text.replace(
+                      "minSdk = 23",
+                      "minSdk = 23\n        multiDexEnabled = true",
+                      1,
+                  )
+              if "desugar_jdk_libs" not in text:
+                  text += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
+              kts.write_text(text)
+              print("Patched android/app/build.gradle.kts")
+              print(text)
+          elif groovy.exists():
+              text = groovy.read_text()
+              text = text.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
+              text = text.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 23")
+              if "coreLibraryDesugaringEnabled" not in text:
+                  text = text.replace(
+                      "compileOptions {",
+                      "compileOptions {\n        coreLibraryDesugaringEnabled true",
+                      1,
+                  )
+              if "multiDexEnabled" not in text:
+                  text = text.replace(
+                      "minSdkVersion 23",
+                      "minSdkVersion 23\n        multiDexEnabled true",
+                      1,
+                  )
+              if "desugar_jdk_libs" not in text:
+                  text += "\ndependencies {\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'\n}\n"
+              groovy.write_text(text)
+              print("Patched android/app/build.gradle")
+              print(text)
+          else:
+              raise SystemExit("No android/app/build.gradle(.kts) found!")
+          PY
 
       - name: Install Flutter dependencies
         run: flutter pub get
@@ -61,7 +105,10 @@ jobs:
         run: flutter build apk --release --no-tree-shake-icons
 
       - name: Prepare APK artifact
-        run: cp build/app/outputs/flutter-apk/app-release.apk ../etiqora-release.apk
+        run: |
+          test -f build/app/outputs/flutter-apk/app-release.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../etiqora-release.apk
+          ls -lh ../etiqora-release.apk
 
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
@@ -73,8 +120,8 @@ jobs:
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-latest
-          name: Etiqora Android Release APK
+          tag_name: v1.0.${{ github.run_number }}
+          name: Etiqora Android Release APK (Build #${{ github.run_number }})
           body: |
             Automated Android release build for **Etiqora** (`${{ github.sha }}`).
 
@@ -83,7 +130,8 @@ jobs:
 
             Built automatically with **GitHub Actions** using **Eclipse Temurin JDK 17** and **Flutter**.
           files: etiqora-release.apk
-          make_latest: true
+          fail_on_unmatched_files: true
+          make_latest: "true"
           draft: false
           prerelease: false
         env:
