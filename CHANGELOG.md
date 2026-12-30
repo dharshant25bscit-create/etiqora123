@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [8b5d353] - 2026-12-30 11:51:57 IST
+
+- **Progression**: `7d90e6a` --> `db926ca` --> `8b5d353`
+- **Old Commit Hash**: `db926ca`
+- **New Commit Hash**: `8b5d353`
+- **Timestamp (IST)**: `2026-12-30 11:51:57 IST`
+- **Commit Message**: `feat: add 8 cultural categories and detail views for prompt 7`
+
+### Progression Summary
+Added `cultural_categories_data.dart` covering Greetings, Food Etiquette, Clothing, Festivals, Communication, Family Traditions, Religion, and Social Behavior with cross-country examples and respect tips.
+Created `CategoriesScreen` and `CategoryDetailScreen` with a two-column category grid and detailed cultural breakdowns.
+Updated `home_content_data.dart` and `HomeScreen` to expose all 8 categories and link to `CategoriesScreen`, and recorded Prompt 7 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [7d90e6a] - 2026-12-30 11:48:52 IST
 
 - **Progression**: `feb8b5e` --> `d696350` --> `7d90e6a`
