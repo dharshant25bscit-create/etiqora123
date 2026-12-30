@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/etiqora_theme.dart';
+import '../widgets/design_system.dart';
 import 'country_selection_screen.dart';
 import 'favorites_screen.dart';
 import 'home_screen.dart';
@@ -52,9 +53,18 @@ class _MainShellScreenState extends State<MainShellScreen> {
         }
       },
       child: Scaffold(
-        body: IndexedStack(
-          index: _currentIndex,
-          children: _pages,
+        backgroundColor: EtiqoraColors.ivory,
+        body: ResponsivePageBody(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 240),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            child: IndexedStack(
+              key: ValueKey<int>(_currentIndex),
+              index: _currentIndex,
+              children: _pages,
+            ),
+          ),
         ),
         bottomNavigationBar: NavigationBarTheme(
           data: NavigationBarThemeData(

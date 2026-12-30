@@ -62,3 +62,6 @@
 
 ## Prompt 21
 > create a bottom navigation bar with home, explore, learn, favourites, and profile sections. make every navigation item functional.
+
+## Prompt 22
+> improve the complete etiqora application design using premium cultural colors, elegant typography, rounded cards, attractive icons, smooth animations, and responsive layout.
