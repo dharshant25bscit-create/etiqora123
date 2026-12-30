@@ -113,6 +113,12 @@ jobs:
         run: |
           echo "=== LAST 120 LINES OF BUILD LOG ==="
           tail -n 120 ../build-apk.log || true
+          echo "=== ERROR ANNOTATIONS ==="
+          if [ -f ../build-apk.log ]; then
+            grep -iE "error:|exception|failure|failed|missing|undefined|not found|requires" ../build-apk.log | tail -n 15 | while IFS= read -r line; do
+              echo "::error title=APK Build Error::${line:0:280}"
+            done
+          fi
           echo "=== TEST LOG ==="
           tail -n 80 ../test-output.log || true
 
