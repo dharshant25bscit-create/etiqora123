@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [b3e04f0] - 2026-12-30 12:04:41 IST
+
+- **Progression**: `15b698e` --> `b2811ea` --> `b3e04f0`
+- **Old Commit Hash**: `b2811ea`
+- **New Commit Hash**: `b3e04f0`
+- **Timestamp (IST)**: `2026-12-30 12:04:41 IST`
+- **Commit Message**: `feat: add etiquette learning guide with situational dos and donts for prompt 11`
+
+### Progression Summary
+Added `etiquette_guide_data.dart` covering six real-world cultural situations: Greeting Someone New, Dining as a Guest, Visiting Sacred Places, Entering Someone’s Home, Giving & Receiving Gifts, and Public Spaces & Transit.
+Created `EtiquetteGuideScreen` with filter chips, plain-English **What to Do** and **What to Avoid** checklists, quick takeaways, and country examples.
+Linked `HomeScreen` to open `EtiquetteGuideScreen` from the Popular Etiquette Guides section and recorded Prompt 11 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [15b698e] - 2026-12-30 12:01:25 IST
 
 - **Progression**: `7fa7da1` --> `48c94b1` --> `15b698e`
