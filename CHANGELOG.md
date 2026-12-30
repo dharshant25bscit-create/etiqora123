@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [71db1c7] - 2026-12-30 12:45:17 IST
+
+- **Progression**: `bb2de4f` --> `7a668d5` --> `71db1c7`
+- **Old Commit Hash**: `7a668d5`
+- **New Commit Hash**: `71db1c7`
+- **Timestamp (IST)**: `2026-12-30 12:45:17 IST`
+- **Commit Message**: `feat: add bottom navigation shell with home, explore, learn, favorites, and profile for prompt 21`
+
+### Progression Summary
+Added `MainShellScreen` with a Material 3 bottom `NavigationBar` backed by `IndexedStack` for **Home**, **Explore**, **Learn**, **Favorites**, and **Profile** sections.
+Created `LearnHubScreen` gathering Cultural Categories, Etiquette Learning Guide, Do's & Don'ts, Interactive Quiz, Learning Checklist, and Daily Cultural Tip into one hub.
+Updated `SplashScreen`, `LoginScreen`, `RegisterScreen`, and `AuthSessionGate` to route into `MainShellScreen`, and recorded Prompt 21 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [bb2de4f] - 2026-12-30 12:42:10 IST
 
 - **Progression**: `f92c65e` --> `f89249a` --> `bb2de4f`
