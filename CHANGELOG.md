@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [a4af442] - 2026-12-30 11:06:21 IST
+
+- **Progression**: `9c0f025` --> `58694e2` --> `a4af442`
+- **Old Commit Hash**: `58694e2`
+- **New Commit Hash**: `a4af442`
+- **Timestamp (IST)**: `2026-12-30 11:06:21 IST`
+- **Commit Message**: `feat: add Firebase auth login, registration, and reset screens for prompt 4`
+
+### Progression Summary
+Added `firebase_core`, `firebase_auth`, and `google_sign_in` dependencies along with `AuthService` and `AuthValidators`.
+Created `LoginScreen`, `RegisterScreen`, and `ForgotPasswordScreen` with email/password validation, Google Sign-In support checks, error banners, and a guest browse option.
+Updated `main.dart` for safe Firebase init, routed `OnboardingScreen` to `LoginScreen`, updated `test/widget_test.dart`, and recorded Prompt 4 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [9c0f025] - 2026-12-30 11:00:38 IST
 
 - **Progression**: `7c7d423` --> `275c8bf` --> `9c0f025`
