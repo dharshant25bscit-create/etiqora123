@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'firestore_service.dart';
 
 enum FavoriteType {
   country,
@@ -32,6 +33,24 @@ class FavoritesManager extends ChangeNotifier {
   static final FavoritesManager instance = FavoritesManager._();
 
   final Map<String, FavoriteItem> _items = {};
+  FirestoreService _firestore = FirestoreService();
+
+  void configureFirestore(FirestoreService service) {
+    _firestore = service;
+  }
+
+  Future<void> loadFromFirestore({String? uid}) async {
+    try {
+      final remote = await _firestore.fetchFavorites(uid: uid);
+      if (remote.isEmpty) return;
+      _items
+        ..clear()
+        ..addEntries(remote.map((item) => MapEntry(item.id, item)));
+      notifyListeners();
+    } catch (_) {
+      // Keep local in-memory state if Firestore is unavailable.
+    }
+  }
 
   List<FavoriteItem> get all => _items.values.toList().reversed.toList();
 
@@ -47,8 +66,10 @@ class FavoritesManager extends ChangeNotifier {
     final saved = !_items.containsKey(item.id);
     if (saved) {
       _items[item.id] = item;
+      _firestore.saveFavorite(item).catchError((_) {});
     } else {
       _items.remove(item.id);
+      _firestore.deleteFavorite(item.id).catchError((_) {});
     }
     notifyListeners();
     return saved;
@@ -56,6 +77,7 @@ class FavoritesManager extends ChangeNotifier {
 
   void remove(String id) {
     if (_items.remove(id) != null) {
+      _firestore.deleteFavorite(id).catchError((_) {});
       notifyListeners();
     }
   }

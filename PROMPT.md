@@ -50,3 +50,6 @@
 
 ## Prompt 17
 > create a user profile page showing the user's name, email, profile image, saved guides, scores, and learning progress.
+
+## Prompt 18
+> connect the etiqora flutter application to firebase firestore. store countries, cultural categories, etiquette guides, quiz questions, favorites, and user learning progress.

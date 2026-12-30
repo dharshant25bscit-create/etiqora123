@@ -1,12 +1,15 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'screens/splash_screen.dart';
+import 'services/firestore_service.dart';
 import 'theme/etiqora_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     await Firebase.initializeApp();
+    // Seed Firestore catalog collections once when configured.
+    FirestoreService().seedCatalogIfEmpty().catchError((_) {});
   } catch (_) {
     // Firebase options can be configured via `flutterfire configure`.
     // The app remains browsable and auth screens show a friendly notice.
