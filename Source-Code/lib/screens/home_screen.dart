@@ -6,6 +6,7 @@ import '../theme/etiqora_theme.dart';
 import 'categories_screen.dart';
 import 'country_detail_screen.dart';
 import 'country_selection_screen.dart';
+import 'search_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.userName});
@@ -63,6 +64,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return sampleCultures.firstWhere(
       (c) => c.id == id,
       orElse: () => sampleCultures.first,
+    );
+  }
+
+  void _openSearch([String initialQuery = '']) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SearchScreen(initialQuery: initialQuery),
+      ),
     );
   }
 
@@ -189,6 +198,14 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           IconButton(
+            tooltip: 'Search Etiqora',
+            onPressed: () => _openSearch(_searchQuery),
+            icon: const Icon(
+              Icons.search_rounded,
+              color: EtiqoraColors.midnightInk,
+            ),
+          ),
+          IconButton(
             tooltip: 'Explore Countries',
             onPressed: _openCountrySelection,
             icon: const Icon(
@@ -234,15 +251,25 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 18),
                   TextField(
                     controller: _searchController,
+                    textInputAction: TextInputAction.search,
                     onChanged: (value) => setState(() => _searchQuery = value),
+                    onSubmitted: (value) => _openSearch(value),
                     decoration: InputDecoration(
-                      hintText: 'Search cultures, guides, or articles...',
+                      hintText: 'Search cultures, festivals, rules, customs...',
                       prefixIcon: const Icon(
                         Icons.search_rounded,
                         color: EtiqoraColors.mutedSlate,
                       ),
                       suffixIcon: _searchQuery.isEmpty
-                          ? null
+                          ? IconButton(
+                              tooltip: 'Open full search',
+                              onPressed: () => _openSearch(),
+                              icon: const Icon(
+                                Icons.arrow_forward_rounded,
+                                size: 18,
+                                color: EtiqoraColors.heritageGold,
+                              ),
+                            )
                           : IconButton(
                               onPressed: () {
                                 _searchController.clear();

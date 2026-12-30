@@ -23,3 +23,6 @@
 
 ## Prompt 8
 > create a detailed cultural information page for each country with traditions, customs, important rules, cultural examples, and interesting facts.
+
+## Prompt 9
+> add a working search feature that allows users to search countries, cultural traditions, etiquette rules, festivals, and customs easily.
