@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [ee33dd1] - 2026-12-30 12:35:03 IST
+
+- **Progression**: `3e40f9d` --> `e9e7418` --> `ee33dd1`
+- **Old Commit Hash**: `e9e7418`
+- **New Commit Hash**: `ee33dd1`
+- **Timestamp (IST)**: `2026-12-30 12:35:03 IST`
+- **Commit Message**: `feat: connect Etiqora to Firebase Firestore for prompt 18`
+
+### Progression Summary
+Added `cloud_firestore` to `pubspec.yaml` and created `FirestoreService` managing `countries`, `cultural_categories`, `etiquette_guides`, `quiz_questions`, and per-user `favorites` and `learning_progress` collections.
+Added idempotent catalog seeding triggered after Firebase initialization in `main.dart` and documented access controls in `Source-Code/firestore.rules`.
+Wired `FavoritesManager` and `LearningStatsManager` to sync automatically with Firestore when signed in, and recorded Prompt 18 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [3e40f9d] - 2026-12-30 12:32:12 IST
 
 - **Progression**: `9fbdedf` --> `21b36e3` --> `3e40f9d`
