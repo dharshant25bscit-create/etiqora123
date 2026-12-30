@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/quiz_data.dart';
+import '../services/learning_stats_manager.dart';
 import '../theme/etiqora_theme.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -34,6 +35,10 @@ class _QuizScreenState extends State<QuizScreen> {
   void _nextQuestion() {
     if (!_hasAnswered) return;
     if (_isLastQuestion) {
+      LearningStatsManager.instance.recordQuizResult(
+        score: _score,
+        total: culturalQuizQuestions.length,
+      );
       setState(() => _showResults = true);
       return;
     }

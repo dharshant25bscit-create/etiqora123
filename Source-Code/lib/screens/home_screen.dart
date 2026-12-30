@@ -14,6 +14,7 @@ import 'dos_donts_screen.dart';
 import 'etiquette_guide_screen.dart';
 import 'favorites_screen.dart';
 import 'learning_checklist_screen.dart';
+import 'profile_screen.dart';
 import 'quiz_screen.dart';
 import 'search_screen.dart';
 
@@ -73,6 +74,17 @@ class _HomeScreenState extends State<HomeScreen> {
     return sampleCultures.firstWhere(
       (c) => c.id == id,
       orElse: () => sampleCultures.first,
+    );
+  }
+
+  void _openProfile() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ProfileScreen(
+          fallbackName:
+              widget.userName?.trim().isNotEmpty == true ? widget.userName! : 'Cultural Explorer',
+        ),
+      ),
     );
   }
 
@@ -297,15 +309,18 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
-            child: CircleAvatar(
-              radius: 18,
-              backgroundColor: EtiqoraColors.midnightInk,
-              child: Text(
-                _greetingName[0].toUpperCase(),
-                style: const TextStyle(
-                  color: Color(0xFFF3C892),
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14,
+            child: GestureDetector(
+              onTap: _openProfile,
+              child: CircleAvatar(
+                radius: 18,
+                backgroundColor: EtiqoraColors.midnightInk,
+                child: Text(
+                  _greetingName[0].toUpperCase(),
+                  style: const TextStyle(
+                    color: Color(0xFFF3C892),
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
                 ),
               ),
             ),

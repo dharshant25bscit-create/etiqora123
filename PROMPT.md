@@ -47,3 +47,6 @@
 
 ## Prompt 16
 > add a favourite feature that allows users to save interesting countries, cultural guides, and etiquette tips for later reading.
+
+## Prompt 17
+> create a user profile page showing the user's name, email, profile image, saved guides, scores, and learning progress.

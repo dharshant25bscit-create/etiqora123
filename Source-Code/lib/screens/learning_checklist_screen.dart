@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/learning_checklist_data.dart';
+import '../services/learning_stats_manager.dart';
 import '../theme/etiqora_theme.dart';
 
 enum _ChecklistFilter { all, remaining, completed }
@@ -13,9 +14,10 @@ class LearningChecklistScreen extends StatefulWidget {
 }
 
 class _LearningChecklistScreenState extends State<LearningChecklistScreen> {
-  final Set<String> _completedIds = {};
+  final LearningStatsManager _stats = LearningStatsManager.instance;
   _ChecklistFilter _filter = _ChecklistFilter.all;
 
+  Set<String> get _completedIds => _stats.completedTopicIds;
   int get _totalCount => learningChecklistTopics.length;
   int get _completedCount => _completedIds.length;
   double get _progress => _totalCount == 0 ? 0 : _completedCount / _totalCount;
@@ -49,17 +51,11 @@ class _LearningChecklistScreenState extends State<LearningChecklistScreen> {
       .toList();
 
   void _toggleTopic(String id) {
-    setState(() {
-      if (_completedIds.contains(id)) {
-        _completedIds.remove(id);
-      } else {
-        _completedIds.add(id);
-      }
-    });
+    setState(() => _stats.toggleTopic(id));
   }
 
   void _resetAll() {
-    setState(_completedIds.clear);
+    setState(_stats.resetChecklist);
   }
 
   @override
