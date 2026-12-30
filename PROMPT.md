@@ -17,3 +17,6 @@
 
 ## Prompt 6
 > create a country selection page where users can explore cultural etiquette from India, Japan, China, USA, France, Korea, and other countries.
+
+## Prompt 7
+> create cultural categories such as greetings, food etiquette, clothing, festivals, communication, family traditions, religion, and social behavior.

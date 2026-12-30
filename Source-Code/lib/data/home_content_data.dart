@@ -74,27 +74,45 @@ const List<CultureCategoryItem> homeCategories = [
   ),
   CultureCategoryItem(
     id: 'dining',
-    label: 'Dining',
+    label: 'Food',
     icon: Icons.restaurant_outlined,
     color: EtiqoraColors.terracotta,
   ),
   CultureCategoryItem(
+    id: 'clothing',
+    label: 'Clothing',
+    icon: Icons.checkroom_outlined,
+    color: Color(0xFF6B5344),
+  ),
+  CultureCategoryItem(
     id: 'traditions',
-    label: 'Traditions',
+    label: 'Festivals',
     icon: Icons.celebration_outlined,
     color: EtiqoraColors.deepSage,
   ),
   CultureCategoryItem(
-    id: 'customs',
-    label: 'Customs',
-    icon: Icons.door_front_door_outlined,
+    id: 'communication',
+    label: 'Speaking',
+    icon: Icons.chat_bubble_outline_rounded,
     color: Color(0xFF3E5C76),
   ),
   CultureCategoryItem(
-    id: 'heritage',
-    label: 'Heritage',
+    id: 'family_traditions',
+    label: 'Family',
+    icon: Icons.family_restroom_outlined,
+    color: Color(0xFF8C5A44),
+  ),
+  CultureCategoryItem(
+    id: 'religion',
+    label: 'Religion',
     icon: Icons.account_balance_outlined,
-    color: Color(0xFF6B5344),
+    color: EtiqoraColors.midnightInk,
+  ),
+  CultureCategoryItem(
+    id: 'customs',
+    label: 'Social',
+    icon: Icons.groups_outlined,
+    color: Color(0xFF4F6D7A),
   ),
 ];
 

@@ -3,6 +3,7 @@ import '../data/cultures_data.dart';
 import '../data/home_content_data.dart';
 import '../models/country_culture.dart';
 import '../theme/etiqora_theme.dart';
+import 'categories_screen.dart';
 import 'country_detail_screen.dart';
 import 'country_selection_screen.dart';
 
@@ -62,6 +63,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return sampleCultures.firstWhere(
       (c) => c.id == id,
       orElse: () => sampleCultures.first,
+    );
+  }
+
+  void _openCategories() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const CategoriesScreen(),
+      ),
     );
   }
 
@@ -286,10 +295,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
           // Category Sections
-          const SliverToBoxAdapter(
+          SliverToBoxAdapter(
             child: _SectionHeader(
               title: 'Explore Categories',
-              subtitle: 'Filter etiquette guides',
+              subtitle: 'See all',
+              onActionTap: _openCategories,
             ),
           ),
           SliverToBoxAdapter(
