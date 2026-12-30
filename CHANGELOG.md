@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [3e40f9d] - 2026-12-30 12:32:12 IST
+
+- **Progression**: `9fbdedf` --> `21b36e3` --> `3e40f9d`
+- **Old Commit Hash**: `21b36e3`
+- **New Commit Hash**: `3e40f9d`
+- **Timestamp (IST)**: `2026-12-30 12:32:12 IST`
+- **Commit Message**: `feat: add user profile page with stats, saved guides, and progress for prompt 17`
+
+### Progression Summary
+Added `LearningStatsManager` (`ChangeNotifier`) to synchronize checklist completion and quiz score history across the app.
+Created `ProfileScreen` showing the user's name, email, profile photo (with monogram fallback), summary stats, learning progress bar, quiz scores, saved guides preview, and sign-in/sign-out actions.
+Connected `QuizScreen`, `LearningChecklistScreen`, and the `HomeScreen` profile avatar to `ProfileScreen`, and recorded Prompt 17 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [9fbdedf] - 2026-12-30 12:40:15 IST
 
 - **Progression**: `b80c81b` --> `e9bff3d` --> `9fbdedf`
