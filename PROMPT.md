@@ -53,3 +53,6 @@
 
 ## Prompt 18
 > connect the etiqora flutter application to firebase firestore. store countries, cultural categories, etiquette guides, quiz questions, favorites, and user learning progress.
+
+## Prompt 19
+> integrate firebase authentication properly. make registration, login, logout, password reset, and user session management fully functional.

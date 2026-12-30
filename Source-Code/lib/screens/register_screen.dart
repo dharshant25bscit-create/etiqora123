@@ -42,9 +42,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _navigateToHome() {
+  void _navigateToHome([String? userName]) {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
+      MaterialPageRoute<void>(builder: (_) => HomeScreen(userName: userName)),
       (_) => false,
     );
   }
@@ -61,7 +61,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         password: _passwordController.text,
       );
       if (!mounted) return;
-      _navigateToHome();
+      _navigateToHome(_nameController.text.trim());
     } on AuthException catch (e) {
       if (mounted) setState(() => _errorMessage = e.message);
     } finally {
@@ -75,9 +75,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
       _isGoogleLoading = true;
     });
     try {
-      await _authService.signInWithGoogle();
+      final credential = await _authService.signInWithGoogle();
       if (!mounted) return;
-      _navigateToHome();
+      final user = credential.user;
+      final name = (user?.displayName?.trim().isNotEmpty ?? false)
+          ? user!.displayName!.trim()
+          : user?.email?.split('@').first;
+      _navigateToHome(name);
     } on AuthException catch (e) {
       if (mounted) setState(() => _errorMessage = e.message);
     } finally {

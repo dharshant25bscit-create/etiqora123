@@ -2,6 +2,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'favorites_manager.dart';
+import 'learning_stats_manager.dart';
 
 class AuthException implements Exception {
   const AuthException(this.message);
@@ -31,15 +33,42 @@ class AuthService {
         defaultTargetPlatform == TargetPlatform.macOS;
   }
 
+  FirebaseAuth? get _maybeAuth {
+    if (_firebaseAuthOverride != null) return _firebaseAuthOverride;
+    if (!isFirebaseInitialized) return null;
+    try {
+      return FirebaseAuth.instance;
+    } catch (_) {
+      return null;
+    }
+  }
+
   FirebaseAuth _requireAuth() {
-    final override = _firebaseAuthOverride;
-    if (override != null) return override;
-    if (!isFirebaseInitialized) {
+    final auth = _maybeAuth;
+    if (auth == null) {
       throw const AuthException(
         'Firebase is not configured yet. Run `flutterfire configure` and add your Firebase options to enable sign-in.',
       );
     }
-    return FirebaseAuth.instance;
+    return auth;
+  }
+
+  /// Current authenticated Firebase user, or `null` when signed out / unconfigured.
+  User? get currentUser => _maybeAuth?.currentUser;
+
+  /// Reactive session stream emitting whenever auth state changes.
+  Stream<User?> get authStateChanges {
+    final auth = _maybeAuth;
+    if (auth == null) return Stream<User?>.value(null);
+    return auth.authStateChanges();
+  }
+
+  Future<void> hydrateUserSession(User? user) async {
+    if (user == null) return;
+    await Future.wait([
+      FavoritesManager.instance.loadFromFirestore(uid: user.uid),
+      LearningStatsManager.instance.loadFromFirestore(uid: user.uid),
+    ]);
   }
 
   Future<UserCredential> signInWithEmailAndPassword({
@@ -47,10 +76,12 @@ class AuthService {
     required String password,
   }) async {
     try {
-      return await _requireAuth().signInWithEmailAndPassword(
+      final credential = await _requireAuth().signInWithEmailAndPassword(
         email: email.trim(),
         password: password,
       );
+      await hydrateUserSession(credential.user);
+      return credential;
     } on FirebaseAuthException catch (e) {
       throw AuthException(_friendlyErrorMessage(e));
     }
@@ -66,8 +97,23 @@ class AuthService {
         email: email.trim(),
         password: password,
       );
-      await credential.user?.updateDisplayName(fullName.trim());
+      final user = credential.user;
+      if (user != null) {
+        await user.updateDisplayName(fullName.trim());
+        await user.reload();
+        await hydrateUserSession(_maybeAuth?.currentUser ?? user);
+      }
       return credential;
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(_friendlyErrorMessage(e));
+    }
+  }
+
+  Future<void> sendEmailVerification() async {
+    final user = currentUser;
+    if (user == null || user.emailVerified) return;
+    try {
+      await user.sendEmailVerification();
     } on FirebaseAuthException catch (e) {
       throw AuthException(_friendlyErrorMessage(e));
     }
@@ -89,31 +135,43 @@ class AuthService {
     }
     try {
       final auth = _requireAuth();
+      UserCredential credential;
       if (kIsWeb) {
-        return await auth.signInWithPopup(GoogleAuthProvider());
+        credential = await auth.signInWithPopup(GoogleAuthProvider());
+      } else {
+        final googleSignIn = _googleSignInOverride ?? GoogleSignIn();
+        final googleUser = await googleSignIn.signIn();
+        if (googleUser == null) {
+          throw const AuthException('Google Sign-In was cancelled.');
+        }
+        final googleAuth = await googleUser.authentication;
+        final oauthCredential = GoogleAuthProvider.credential(
+          accessToken: googleAuth.accessToken,
+          idToken: googleAuth.idToken,
+        );
+        credential = await auth.signInWithCredential(oauthCredential);
       }
-      final googleSignIn = _googleSignInOverride ?? GoogleSignIn();
-      final googleUser = await googleSignIn.signIn();
-      if (googleUser == null) {
-        throw const AuthException('Google Sign-In was cancelled.');
-      }
-      final googleAuth = await googleUser.authentication;
-      final credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
-      );
-      return await auth.signInWithCredential(credential);
+      await hydrateUserSession(credential.user);
+      return credential;
     } on FirebaseAuthException catch (e) {
       throw AuthException(_friendlyErrorMessage(e));
     }
   }
 
   Future<void> signOut() async {
-    if (!isFirebaseInitialized && _firebaseAuthOverride == null) return;
-    await _requireAuth().signOut();
-    if (isGoogleSignInSupported && !kIsWeb) {
-      await (_googleSignInOverride ?? GoogleSignIn()).signOut();
+    final auth = _maybeAuth;
+    if (auth != null) {
+      await auth.signOut();
     }
+    if (isGoogleSignInSupported && !kIsWeb && _firebaseAuthOverride == null) {
+      try {
+        await (_googleSignInOverride ?? GoogleSignIn()).signOut();
+      } catch (_) {
+        // Ignore Google sign-out errors if user signed in with email/password.
+      }
+    }
+    FavoritesManager.instance.clear();
+    LearningStatsManager.instance.resetChecklist();
   }
 
   String _friendlyErrorMessage(FirebaseAuthException exception) {

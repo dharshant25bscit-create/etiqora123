@@ -39,9 +39,10 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _navigateToHome() {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
+  void _navigateToHome([String? userName]) {
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (_) => HomeScreen(userName: userName)),
+      (_) => false,
     );
   }
 
@@ -51,12 +52,16 @@ class _LoginScreenState extends State<LoginScreen> {
 
     setState(() => _isLoading = true);
     try {
-      await _authService.signInWithEmailAndPassword(
+      final credential = await _authService.signInWithEmailAndPassword(
         email: _emailController.text,
         password: _passwordController.text,
       );
       if (!mounted) return;
-      _navigateToHome();
+      final user = credential.user;
+      final name = (user?.displayName?.trim().isNotEmpty ?? false)
+          ? user!.displayName!.trim()
+          : user?.email?.split('@').first;
+      _navigateToHome(name);
     } on AuthException catch (e) {
       if (mounted) setState(() => _errorMessage = e.message);
     } finally {
@@ -70,9 +75,13 @@ class _LoginScreenState extends State<LoginScreen> {
       _isGoogleLoading = true;
     });
     try {
-      await _authService.signInWithGoogle();
+      final credential = await _authService.signInWithGoogle();
       if (!mounted) return;
-      _navigateToHome();
+      final user = credential.user;
+      final name = (user?.displayName?.trim().isNotEmpty ?? false)
+          ? user!.displayName!.trim()
+          : user?.email?.split('@').first;
+      _navigateToHome(name);
     } on AuthException catch (e) {
       if (mounted) setState(() => _errorMessage = e.message);
     } finally {
