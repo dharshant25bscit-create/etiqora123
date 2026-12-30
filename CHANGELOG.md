@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [058693b] - 2026-12-30 12:10:49 IST
+
+- **Progression**: `b3e04f0` --> `d3dd49a` --> `058693b`
+- **Old Commit Hash**: `d3dd49a`
+- **New Commit Hash**: `058693b`
+- **Timestamp (IST)**: `2026-12-30 12:10:49 IST`
+- **Commit Message**: `feat: add country dos/donts directory and daily etiquette fact card for prompt 12`
+
+### Progression Summary
+Added `daily_facts_data.dart` with rotating, accurate daily cultural etiquette facts selected deterministically by day of year.
+Created `DosDontsScreen` displaying every country's Do's and Don'ts side-by-side with country filter chips and links to full country guides.
+Added the Daily Etiquette Fact banner card to `HomeScreen` with quick navigation to `DosDontsScreen` and recorded Prompt 12 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [b3e04f0] - 2026-12-30 12:04:41 IST
 
 - **Progression**: `15b698e` --> `b2811ea` --> `b3e04f0`
