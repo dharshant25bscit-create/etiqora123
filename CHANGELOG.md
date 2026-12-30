@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [823bf2f] - 2026-12-30 14:50:24 IST
+
+- **Progression**: `eb8a4c4` --> `d7d3533` --> `823bf2f`
+- **Old Commit Hash**: `d7d3533`
+- **New Commit Hash**: `823bf2f`
+- **Timestamp (IST)**: `2026-12-30 14:50:24 IST`
+- **Commit Message**: `ci: add GitHub Actions workflow to build and release APK with Temurin 17`
+
+### Progression Summary
+Added `.github/workflows/build-apk.yml` using Eclipse Temurin JDK 17 and Flutter stable on `ubuntu-latest` to build `etiqora-release.apk` automatically without Android Studio.
+Configured the workflow to set Android `minSdk` to `23` for Firebase compatibility, upload the APK as a workflow artifact, and publish it directly to GitHub Releases (`v1.0.0-latest`).
+Updated `EtiqoraTheme` from `CardTheme` to `CardThemeData` for Flutter 3.27+ / 3.29+ / stable compilation compatibility.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [eb8a4c4] - 2026-12-30 14:45:58 IST
 
 - **Progression**: `eafded4` --> `5253d50` --> `eb8a4c4`
