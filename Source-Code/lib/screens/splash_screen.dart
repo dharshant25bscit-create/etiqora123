@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../theme/etiqora_theme.dart';
-import 'home_screen.dart';
+import 'onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, this.duration = const Duration(milliseconds: 2400)});
@@ -70,15 +70,15 @@ class _SplashScreenState extends State<SplashScreen>
 
     _introController.forward();
 
-    _navigationTimer = Timer(widget.duration, _goToHome);
+    _navigationTimer = Timer(widget.duration, _goToOnboarding);
   }
 
-  void _goToHome() {
+  void _goToOnboarding() {
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 550),
-        pageBuilder: (_, __, ___) => const HomeScreen(),
+        pageBuilder: (_, __, ___) => const OnboardingScreen(),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(
             opacity: CurvedAnimation(
