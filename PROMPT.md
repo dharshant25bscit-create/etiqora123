@@ -20,3 +20,6 @@
 
 ## Prompt 7
 > create cultural categories such as greetings, food etiquette, clothing, festivals, communication, family traditions, religion, and social behavior.
+
+## Prompt 8
+> create a detailed cultural information page for each country with traditions, customs, important rules, cultural examples, and interesting facts.

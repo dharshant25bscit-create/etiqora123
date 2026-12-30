@@ -10,12 +10,14 @@ class CountryDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: EtiqoraColors.ivory,
       appBar: AppBar(
         title: Text(culture.name),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
         children: [
+          // Editorial Hero Header
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
@@ -30,8 +32,8 @@ class CountryDetailScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(culture.flag, style: const TextStyle(fontSize: 36)),
-                    const SizedBox(width: 12),
+                    Text(culture.flag, style: const TextStyle(fontSize: 38)),
+                    const SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,29 +93,40 @@ class CountryDetailScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
+
+          // Cultural Etiquette
           _NoteSection(
             title: 'Cultural Etiquette',
             notes: culture.etiquette,
             accentColor: culture.accentColor,
           ),
+
+          // Traditions
           _NoteSection(
             title: 'Traditions',
             notes: culture.traditions,
             accentColor: culture.accentColor,
           ),
+
+          // Everyday Customs
           _NoteSection(
             title: 'Everyday Customs',
             notes: culture.customs,
             accentColor: culture.accentColor,
           ),
-          _NoteSection(
-            title: 'Heritage Highlights',
-            notes: culture.heritage,
-            accentColor: culture.accentColor,
-          ),
-          const SizedBox(height: 8),
+
+          // Cultural Examples
+          if (culture.culturalExamples.isNotEmpty)
+            _NoteSection(
+              title: 'Cultural Examples',
+              notes: culture.culturalExamples,
+              accentColor: EtiqoraColors.heritageGold,
+            ),
+
+          // Important Rules (Do & Don't)
+          const SizedBox(height: 4),
           Text(
-            'Quick Respect Guide',
+            'Important Rules',
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 12),
@@ -130,6 +143,66 @@ class CountryDetailScreen extends StatelessWidget {
             icon: Icons.remove_circle_outline_rounded,
             color: EtiqoraColors.terracotta,
           ),
+          const SizedBox(height: 24),
+
+          // Heritage Highlights
+          _NoteSection(
+            title: 'Heritage Highlights',
+            notes: culture.heritage,
+            accentColor: culture.accentColor,
+          ),
+
+          // Interesting Facts
+          if (culture.interestingFacts.isNotEmpty) ...[
+            Text(
+              'Interesting Facts',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 12),
+            ...culture.interestingFacts.asMap().entries.map(
+                  (entry) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: EtiqoraColors.surface,
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: EtiqoraColors.hairline),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: EtiqoraColors.heritageGold
+                                  .withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              '${entry.key + 1}',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: EtiqoraColors.heritageGold,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              entry.value,
+                              style: Theme.of(context).textTheme.bodyLarge,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+          ],
         ],
       ),
     );
@@ -249,7 +322,10 @@ class _GuidelineCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('• ', style: TextStyle(color: color, fontWeight: FontWeight.bold)),
+                  Text(
+                    '• ',
+                    style: TextStyle(color: color, fontWeight: FontWeight.bold),
+                  ),
                   Expanded(
                     child: Text(
                       item,

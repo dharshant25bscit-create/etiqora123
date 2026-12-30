@@ -30,6 +30,8 @@ class CountryCulture {
     required this.heritage,
     required this.dos,
     required this.donts,
+    this.culturalExamples = const [],
+    this.interestingFacts = const [],
   });
 
   final String id;
@@ -48,4 +50,6 @@ class CountryCulture {
   final List<EtiquetteNote> heritage;
   final List<String> dos;
   final List<String> donts;
+  final List<EtiquetteNote> culturalExamples;
+  final List<String> interestingFacts;
 }

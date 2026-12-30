@@ -94,6 +94,25 @@ const List<CountryCulture> sampleCultures = [
       'Avoid eating or drinking while walking on busy streets.',
       'Do not enter a hot spring (onsen) before thoroughly rinsing.',
     ],
+    culturalExamples: [
+      EtiquetteNote(
+        title: 'Visiting a Home',
+        description:
+            'Bring a neatly wrapped gift (omiyage), remove shoes facing inward, then neatly turn them toward the door.',
+        icon: Icons.home_outlined,
+      ),
+      EtiquetteNote(
+        title: 'Ending a Meal',
+        description:
+            'Say "Gochisosama deshita" to thank the chef and host for the care put into the meal.',
+        icon: Icons.favorite_outline_rounded,
+      ),
+    ],
+    interestingFacts: [
+      'Japan has over 200 traditional etiquette terms connected to bowing angles and contexts.',
+      'Punctuality is so valued that rail companies issue official delay certificates for trains arriving minutes late.',
+      'Kintsugi repairs broken pottery with gold lacquer, honoring imperfection as part of an object’s story.',
+    ],
   ),
   CountryCulture(
     id: 'india',
@@ -179,6 +198,25 @@ const List<CountryCulture> sampleCultures = [
       'Do not hand gifts or food solely with the left hand.',
       'Avoid overly revealing attire inside temples and rural towns.',
     ],
+    culturalExamples: [
+      EtiquetteNote(
+        title: 'Arriving as a Guest',
+        description:
+            'Hosts greet visitors with chai, sweets, or water immediately—accepting even a small sip honors their hospitality.',
+        icon: Icons.emoji_food_beverage_outlined,
+      ),
+      EtiquetteNote(
+        title: 'Festive Visiting',
+        description:
+            'During Diwali or weddings, wearing vibrant traditional attire or bringing dry fruits is warmly appreciated.',
+        icon: Icons.card_giftcard_outlined,
+      ),
+    ],
+    interestingFacts: [
+      'India is home to more than 22 officially recognized languages and hundreds of regional culinary traditions.',
+      'The ancient Sanskrit phrase "Atithi Devo Bhava" literally means "The guest is God."',
+      'Rangoli floor patterns made with rice flour and petals welcome prosperity and positive energy at thresholds.',
+    ],
   ),
   CountryCulture(
     id: 'morocco',
@@ -251,6 +289,18 @@ const List<CountryCulture> sampleCultures = [
       'Do not photograph locals without asking permission first.',
       'Avoid rushing through greetings or negotiations aggressively.',
       'Do not enter non-tourist mosques unless explicitly permitted.',
+    ],
+    culturalExamples: [
+      EtiquetteNote(
+        title: 'Pouring Mint Tea',
+        description:
+            'Hosts pour tea from high above to create a delicate froth—a sign of respect and warmth for the guest.',
+        icon: Icons.local_cafe_outlined,
+      ),
+    ],
+    interestingFacts: [
+      'The historic medina of Fes is one of the world’s largest car-free urban areas.',
+      'Moroccan zellij tilework uses hand-cut ceramic pieces arranged in intricate geometric star patterns.',
     ],
   ),
   CountryCulture(
@@ -325,6 +375,18 @@ const List<CountryCulture> sampleCultures = [
       'Do not rush servers to bring the bill before you ask.',
       'Avoid sitting on historic church steps to eat snacks.',
     ],
+    culturalExamples: [
+      EtiquetteNote(
+        title: 'Ordering Espresso',
+        description:
+            'Join locals standing at the café counter for a quick espresso and a polite "Grazie" to the barista.',
+        icon: Icons.local_cafe_outlined,
+      ),
+    ],
+    interestingFacts: [
+      'Italy has more UNESCO World Heritage Sites than any other country in the world.',
+      'Regional pasta shapes evolved over centuries to pair perfectly with local sauces and olive oils.',
+    ],
   ),
   CountryCulture(
     id: 'mexico',
@@ -391,6 +453,18 @@ const List<CountryCulture> sampleCultures = [
       'Do not skip greetings and jump straight into transactional requests.',
       'Avoid treating sacred Día de los Muertos altars as props.',
       'Do not forget to say "con permiso" when stepping past someone.',
+    ],
+    culturalExamples: [
+      EtiquetteNote(
+        title: 'Saying "Con Permiso"',
+        description:
+            'When walking past a seated diner or through a crowded aisle, say "con permiso" as a polite courtesy.',
+        icon: Icons.directions_walk_rounded,
+      ),
+    ],
+    interestingFacts: [
+      'Traditional Mexican cuisine is recognized by UNESCO as Intangible Cultural Heritage of Humanity.',
+      'Cacao was treasured by ancient Mesoamerican cultures long before chocolate spread worldwide.',
     ],
   ),
   CountryCulture(
@@ -459,6 +533,18 @@ const List<CountryCulture> sampleCultures = [
       'Do not wave or snap fingers to get a server’s attention.',
       'Avoid cutting cheese wedges carelessly—follow the shape of the piece.',
     ],
+    culturalExamples: [
+      EtiquetteNote(
+        title: 'Entering a Bakery',
+        description:
+            'Greet the baker with "Bonjour, Madame/Monsieur" before ordering a baguette, and close with "Merci, bonne journée!"',
+        icon: Icons.bakery_dining_outlined,
+      ),
+    ],
+    interestingFacts: [
+      'France’s gastronomic meal tradition is honored by UNESCO for celebrating togetherness and pacing.',
+      'Saying "Bonjour" is widely regarded as an essential act of mutual recognition.',
+    ],
   ),
   CountryCulture(
     id: 'china',
@@ -525,6 +611,18 @@ const List<CountryCulture> sampleCultures = [
       'Never stick chopsticks upright into a bowl of rice.',
       'Avoid gifting clocks or sharp objects, which carry unlucky symbolism.',
       'Do not point directly at people with chopsticks or fingers.',
+    ],
+    culturalExamples: [
+      EtiquetteNote(
+        title: 'Thanking for Tea',
+        description:
+            'When someone refills your teacup, gently tap two fingers on the table beside your cup to say thank you silently.',
+        icon: Icons.emoji_food_beverage_outlined,
+      ),
+    ],
+    interestingFacts: [
+      'The number 8 is considered auspicious in Chinese culture because it sounds similar to prosperity.',
+      'Traditional Chinese gardens are designed like three-dimensional ink paintings that unfold step by step.',
     ],
   ),
   CountryCulture(
@@ -593,6 +691,18 @@ const List<CountryCulture> sampleCultures = [
       'Do not forget to tip in full-service restaurants and rideshares.',
       'Avoid asking intrusive questions about income or age right away.',
     ],
+    culturalExamples: [
+      EtiquetteNote(
+        title: 'Everyday Courtesy',
+        description:
+            'Holding a door open and offering a quick "Have a great day!" to cashiers reflects warm everyday friendliness.',
+        icon: Icons.sentiment_satisfied_outlined,
+      ),
+    ],
+    interestingFacts: [
+      'Tipping evolved in the U.S. into a core part of hospitality culture across restaurants and personal services.',
+      'Each region has distinct cultural rhythms—from Southern hospitality to brisk East Coast pacing.',
+    ],
   ),
   CountryCulture(
     id: 'korea',
@@ -659,6 +769,18 @@ const List<CountryCulture> sampleCultures = [
       'Do not leave chopsticks sticking upright in a rice bowl.',
       'Avoid wearing shoes inside private homes or hanok stays.',
       'Do not pour your own drink before offering to refill others’.',
+    ],
+    culturalExamples: [
+      EtiquetteNote(
+        title: 'Pouring with Respect',
+        description:
+            'Hold the bottle with both hands when pouring for someone older, and turn slightly aside when drinking with elders.',
+        icon: Icons.local_bar_outlined,
+      ),
+    ],
+    interestingFacts: [
+      'The Korean concept of "jeong" describes deep, enduring warmth and emotional connection among people.',
+      'Hangul, the Korean alphabet created in the 15th century, is celebrated for its scientific clarity and elegance.',
     ],
   ),
 ];
