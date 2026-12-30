@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [f92c65e] - 2026-12-30 12:37:10 IST
+
+- **Progression**: `ee33dd1` --> `6ad8379` --> `f92c65e`
+- **Old Commit Hash**: `6ad8379`
+- **New Commit Hash**: `f92c65e`
+- **Timestamp (IST)**: `2026-12-30 12:37:10 IST`
+- **Commit Message**: `feat: complete Firebase auth session management and hydration for prompt 19`
+
+### Progression Summary
+Upgraded `AuthService` with `currentUser`, reactive `authStateChanges` stream, user reload after registration, email verification helper, automatic Firestore hydration on sign-in, and clean session teardown on sign-out.
+Created `AuthSessionGate` and updated `SplashScreen` to resume active authenticated sessions directly into `HomeScreen` with the user's display name.
+Updated `LoginScreen` and `RegisterScreen` to pass user names cleanly and reset the navigation stack, and recorded Prompt 19 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [ee33dd1] - 2026-12-30 12:35:03 IST
 
 - **Progression**: `3e40f9d` --> `e9e7418` --> `ee33dd1`
