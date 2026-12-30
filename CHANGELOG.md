@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [b80c81b] - 2026-12-30 12:22:30 IST
+
+- **Progression**: `68d35da` --> `baf0e5a` --> `b80c81b`
+- **Old Commit Hash**: `baf0e5a`
+- **New Commit Hash**: `b80c81b`
+- **Timestamp (IST)**: `2026-12-30 12:22:30 IST`
+- **Commit Message**: `feat: add interactive learning checklist and progress tracker for prompt 15`
+
+### Progression Summary
+Added `learning_checklist_data.dart` with 12 bite-sized cultural etiquette topics across greetings, dining, sacred spaces, homes, gifts, festivals, and social customs.
+Created `LearningChecklistScreen` with a live progress hero card, milestone status, `All`/`Left`/`Done` filters, interactive checkboxes, reset action, and Completed Activities summary.
+Linked `LearningChecklistScreen` from the `HomeScreen` app bar and recorded Prompt 15 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [68d35da] - 2026-12-30 12:18:08 IST
 
 - **Progression**: `7938639` --> `2d94eaf` --> `68d35da`
