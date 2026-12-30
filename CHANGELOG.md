@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [eafded4] - 2026-12-30 14:38:36 IST
+
+- **Progression**: `fe1d9cd` --> `39cecad` --> `eafded4`
+- **Old Commit Hash**: `39cecad`
+- **New Commit Hash**: `eafded4`
+- **Timestamp (IST)**: `2026-12-30 14:38:36 IST`
+- **Commit Message**: `test: add comprehensive feature tests and fix state/logout bugs for prompt 23`
+
+### Progression Summary
+Verified all 41 Dart source files and relative imports, fixing three real bugs: `IndexedStack` rebuild bug inside `AnimatedSwitcher` in `MainShellScreen`, safe logout cleanup via `LearningStatsManager.clearLocal()` in `AuthService.signOut()`, and a divide-by-zero guard in `FadeSlideIn`.
+Added `auth_validators_test.dart` and `features_test.dart`, and expanded `widget_test.dart` to cover splash, onboarding, login, guest entry, and all 5 bottom navigation tabs.
+Recorded Prompt 23 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [fe1d9cd] - 2026-12-30 12:56:56 IST
 
 - **Progression**: `ab1f344` --> `3bce5ed` --> `fe1d9cd`
