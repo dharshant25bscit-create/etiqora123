@@ -11,6 +11,7 @@ import 'country_selection_screen.dart';
 import 'daily_tip_screen.dart';
 import 'dos_donts_screen.dart';
 import 'etiquette_guide_screen.dart';
+import 'quiz_screen.dart';
 import 'search_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -69,6 +70,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return sampleCultures.firstWhere(
       (c) => c.id == id,
       orElse: () => sampleCultures.first,
+    );
+  }
+
+  void _openQuiz() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const QuizScreen(),
+      ),
     );
   }
 
@@ -227,6 +236,14 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Cultural Quiz',
+            onPressed: _openQuiz,
+            icon: const Icon(
+              Icons.quiz_outlined,
+              color: EtiqoraColors.midnightInk,
+            ),
+          ),
           IconButton(
             tooltip: 'Search Etiqora',
             onPressed: () => _openSearch(_searchQuery),

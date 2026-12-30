@@ -38,3 +38,6 @@
 
 ## Prompt 13
 > add a daily cultural tip feature that displays one useful cultural etiquette fact every day on the home screen.
+
+## Prompt 14
+> create the interactive multiple choice quiz about cultural traditions and etiquette. show questions, answer options, scores, and correct answers.
