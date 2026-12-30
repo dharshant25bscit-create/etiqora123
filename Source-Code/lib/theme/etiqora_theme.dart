@@ -70,7 +70,7 @@ class EtiqoraTheme {
           size: 22,
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: EtiqoraColors.surface,
         elevation: 0,
         shadowColor: EtiqoraColors.midnightInk.withValues(alpha: 0.06),
