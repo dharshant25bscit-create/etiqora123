@@ -4,6 +4,25 @@ All notable progression entries for this repository are recorded here.
 
 ---
 
+## [bb2de4f] - 2026-12-30 12:42:10 IST
+
+- **Progression**: `f92c65e` --> `f89249a` --> `bb2de4f`
+- **Old Commit Hash**: `f89249a`
+- **New Commit Hash**: `bb2de4f`
+- **Timestamp (IST)**: `2026-12-30 12:42:10 IST`
+- **Commit Message**: `feat: add local notification reminders for tips, checklist, and guides for prompt 20`
+
+### Progression Summary
+Added `flutter_local_notifications` and `timezone` dependencies and created `NotificationService` to schedule and preview reminders for Daily Cultural Tips, Etiquette Checklist nudges, and Weekly New Cultural Guides.
+Created `NotificationsScreen` with active reminder counters, on/off toggles, `showTimePicker` customization, and instant preview notifications.
+Wired reminder entry points into `ProfileScreen`, `DailyTipScreen`, `LearningChecklistScreen`, initialized safely in `main.dart`, and recorded Prompt 20 in `PROMPT.md`.
+
+### Keylogger Report
+No keylogger log directory (`setup/keylogger/Windows/logs`) was found for this session.
+No keylogger log was recorded or read during this commit.
+
+---
+
 ## [f92c65e] - 2026-12-30 12:37:10 IST
 
 - **Progression**: `ee33dd1` --> `6ad8379` --> `f92c65e`
