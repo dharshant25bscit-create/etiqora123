@@ -84,6 +84,17 @@ class LearningStatsManager extends ChangeNotifier {
     }
   }
 
+  /// Clears in-memory session data on sign-out without writing to Firestore.
+  void clearLocal() {
+    _completedTopicIds.clear();
+    _quizAttempts = 0;
+    _bestQuizScore = 0;
+    _bestQuizTotal = 0;
+    _lastQuizScore = 0;
+    _lastQuizTotal = 0;
+    notifyListeners();
+  }
+
   void recordQuizResult({required int score, required int total}) {
     _quizAttempts++;
     _lastQuizScore = score;

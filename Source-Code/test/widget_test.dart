@@ -2,7 +2,7 @@ import 'package:etiqora/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('Etiqora flows from splash to onboarding to login to home',
+  testWidgets('Etiqora navigates splash -> onboarding -> login -> shell tabs',
       (WidgetTester tester) async {
     await tester.pumpWidget(const EtiqoraApp());
 
@@ -30,14 +30,32 @@ void main() {
     expect(find.text('Sign In'), findsOneWidget);
     expect(find.text('Forgot password?'), findsOneWidget);
 
-    // Continue as guest into home screen
+    // Continue as guest into bottom-nav shell
     await tester.tap(find.text('Continue as guest'));
     await tester.pumpAndSettle();
 
+    // Home tab
     expect(find.text('Welcome, Explorer'), findsOneWidget);
     expect(find.text('Featured Cultures'), findsOneWidget);
-    expect(find.text('Explore Categories'), findsOneWidget);
-    expect(find.text('Popular Etiquette Guides'), findsOneWidget);
-    expect(find.text('Recommended Articles'), findsOneWidget);
+
+    // Explore tab
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    expect(find.text('Explore Countries'), findsOneWidget);
+
+    // Learn tab
+    await tester.tap(find.text('Learn'));
+    await tester.pumpAndSettle();
+    expect(find.text('Interactive Quiz'), findsOneWidget);
+
+    // Favorites tab
+    await tester.tap(find.text('Favorites'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved Favorites'), findsOneWidget);
+
+    // Profile tab
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('My Profile'), findsOneWidget);
   });
 }

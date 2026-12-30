@@ -68,3 +68,6 @@
 
 ## Prompt 24
 > optimize the etiqora flutter application for android phones. improve performance, loading speed, database operation, screen responsiveness, and error handling.
+
+## Prompt 23
+> test all etiqora application features, including login, registration, search, country selection, cultural guides, quizzes, checklist, favourites, firebase database, and navigation. fix all errors and bugs.

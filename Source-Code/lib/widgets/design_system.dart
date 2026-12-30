@@ -51,7 +51,8 @@ class FadeSlideIn extends StatelessWidget {
       builder: (context, value, animatedChild) {
         final totalMs = (duration + delay).inMilliseconds;
         final start = totalMs == 0 ? 0.0 : delay.inMilliseconds / totalMs;
-        final t = ((value - start) / (1 - start)).clamp(0.0, 1.0);
+        final span = 1 - start;
+        final t = span <= 0 ? 1.0 : ((value - start) / span).clamp(0.0, 1.0);
         return Opacity(
           opacity: t,
           child: Transform.translate(

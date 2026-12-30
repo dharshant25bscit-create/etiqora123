@@ -171,7 +171,7 @@ class AuthService {
       }
     }
     FavoritesManager.instance.clear();
-    LearningStatsManager.instance.resetChecklist();
+    LearningStatsManager.instance.clearLocal();
   }
 
   String _friendlyErrorMessage(FirebaseAuthException exception) {

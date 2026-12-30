@@ -55,15 +55,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
       child: Scaffold(
         backgroundColor: EtiqoraColors.ivory,
         body: ResponsivePageBody(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 240),
-            switchInCurve: Curves.easeOutCubic,
-            switchOutCurve: Curves.easeInCubic,
-            child: IndexedStack(
-              key: ValueKey<int>(_currentIndex),
-              index: _currentIndex,
-              children: _pages,
-            ),
+          child: IndexedStack(
+            index: _currentIndex,
+            children: _pages,
           ),
         ),
         bottomNavigationBar: NavigationBarTheme(
