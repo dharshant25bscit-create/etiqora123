@@ -2,34 +2,36 @@ import 'package:etiqora/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('Etiqora splash flows through onboarding to home screen',
+  testWidgets('Etiqora flows from splash to onboarding to login to home',
       (WidgetTester tester) async {
     await tester.pumpWidget(const EtiqoraApp());
 
     expect(find.text('Etiqora'), findsOneWidget);
     expect(find.text('CULTURAL ATLAS'), findsOneWidget);
 
-    // Advance past splash screen to onboarding slide 1
+    // Advance past splash screen to onboarding
     await tester.pump(const Duration(milliseconds: 2500));
     await tester.pumpAndSettle();
 
     expect(find.text('DISCOVER'), findsOneWidget);
-    expect(find.text('Skip'), findsOneWidget);
-    expect(find.text('Next'), findsOneWidget);
-
-    // Move to slide 2
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text('LEARN'), findsOneWidget);
 
-    // Move to slide 3
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text('RESPECT'), findsOneWidget);
-    expect(find.text('Get Started'), findsOneWidget);
 
-    // Enter home screen
     await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
+    // Login screen
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Sign In'), findsOneWidget);
+    expect(find.text('Forgot password?'), findsOneWidget);
+
+    // Continue as guest into home screen
+    await tester.tap(find.text('Continue as guest'));
     await tester.pumpAndSettle();
 
     expect(find.text('Cultural Guides'), findsOneWidget);

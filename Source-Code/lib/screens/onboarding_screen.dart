@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/etiqora_theme.dart';
-import 'home_screen.dart';
+import 'login_screen.dart';
 
 class _OnboardingPageData {
   const _OnboardingPageData({
@@ -79,7 +79,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 450),
-        pageBuilder: (_, __, ___) => const HomeScreen(),
+        pageBuilder: (_, __, ___) => const LoginScreen(),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(
             opacity: CurvedAnimation(

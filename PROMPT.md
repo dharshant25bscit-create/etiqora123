@@ -8,3 +8,6 @@
 
 ## Prompt 3
 > create three onboarding screens explaining how etiqora helps users discover cultural traditions, learn etiquette, and respect different cultures. include next, skip and get started buttons.
+
+## Prompt 4
+> create login, registration, and forgot password screens using firebase authentication. include email and password validation and google sign in if supported.
