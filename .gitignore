@@ -1,0 +1,16 @@
+# Keylogger logs and compiled Windows binary
+*.log
+setup/keylogger/Windows/*.exe
+setup/keylogger/Windows/logs/*
+!setup/keylogger/Windows/logs/.gitkeep
+
+# Flutter / Dart build outputs
+Source-Code/.dart_tool/
+Source-Code/build/
+Source-Code/.packages
+Source-Code/.flutter-plugins
+Source-Code/.flutter-plugins-dependencies
+
+# Local Android config
+android/local.properties
+**/android/local.properties
